@@ -1,65 +1,1976 @@
 {
   "manifest": {
     "schema_version": "1.0",
-    "catalog_version": "demo-2026.08.04.1",
-    "generated_at": "2026-08-04T12:00:00+08:00",
-    "sources": [{"name": "manual", "status": "success", "fetched_at": "2026-08-04T12:00:00+08:00"}]
+    "catalog_version": "seed-2026.08.06.1",
+    "generated_at": "2026-08-06T08:13:05.964289+00:00",
+    "sources": [
+      {
+        "name": "manual",
+        "status": "success",
+        "fetched_at": "2026-08-04T12:00:00+08:00"
+      },
+      {
+        "name": "huggingface_api",
+        "status": "partial",
+        "fetched_at": "2026-08-04T08:52:35.877212+00:00"
+      }
+    ]
   },
   "models": [
     {
-      "canonical_name": "Qwen3-8B", "vendor": "Alibaba", "organization": "Qwen", "series": "Qwen3",
-      "parameter_count_total": 8000000000, "task_tags": ["chat", "reasoning", "coding", "agent"], "license": "Apache-2.0", "commercial_use": true,
-      "release": {"canonical_repo_id": "Qwen/Qwen3-8B", "display_name": "Qwen3-8B", "architecture": "Qwen3ForCausalLM", "max_context_length": 32768, "num_hidden_layers": 36, "hidden_size": 4096, "num_attention_heads": 32, "num_key_value_heads": 8, "head_dim": 128, "tool_calling_supported": true, "reasoning_supported": true},
-      "quality": {"chat": 82, "reasoning": 84, "coding": 80, "agent": 80, "long_context": 76},
+      "canonical_name": "Qwen3-8B",
+      "vendor": "Alibaba",
+      "organization": "Qwen",
+      "series": "Qwen3",
+      "parameter_count_total": 8000000000,
+      "task_tags": [
+        "chat",
+        "reasoning",
+        "coding",
+        "agent"
+      ],
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "release": {
+        "canonical_repo_id": "Qwen/Qwen3-8B",
+        "display_name": "Qwen3-8B",
+        "architecture": "Qwen3ForCausalLM",
+        "max_context_length": 32768,
+        "num_hidden_layers": 36,
+        "hidden_size": 4096,
+        "num_attention_heads": 32,
+        "num_key_value_heads": 8,
+        "head_dim": 128,
+        "tool_calling_supported": true,
+        "reasoning_supported": true
+      },
+      "quality": {
+        "chat": 82,
+        "reasoning": 84,
+        "coding": 80,
+        "agent": 80,
+        "long_context": 76
+      },
       "artifacts": [
-        {"format": "safetensors", "quantization": "BF16", "dtype": "bfloat16", "size_gib": 15.3, "bpw": 16},
-        {"format": "safetensors", "quantization": "AWQ", "dtype": "int4", "size_gib": 5.2, "bpw": 4.5},
-        {"format": "gguf", "quantization": "Q4_K_M", "dtype": "int4", "size_gib": 5.0, "bpw": 4.4}
+        {
+          "format": "safetensors",
+          "quantization": "BF16",
+          "dtype": "bfloat16",
+          "size_gib": 15.3,
+          "bpw": 16
+        },
+        {
+          "format": "safetensors",
+          "quantization": "AWQ",
+          "dtype": "int4",
+          "size_gib": 5.2,
+          "bpw": 4.5
+        },
+        {
+          "format": "gguf",
+          "quantization": "Q4_K_M",
+          "dtype": "int4",
+          "size_gib": 5.0,
+          "bpw": 4.4
+        }
       ]
     },
     {
-      "canonical_name": "Qwen2.5-Coder-14B", "vendor": "Alibaba", "organization": "Qwen", "series": "Qwen2.5-Coder",
-      "parameter_count_total": 14700000000, "task_tags": ["chat", "coding", "agent"], "license": "Apache-2.0", "commercial_use": true,
-      "release": {"canonical_repo_id": "Qwen/Qwen2.5-Coder-14B-Instruct", "display_name": "Qwen2.5-Coder-14B-Instruct", "architecture": "Qwen2ForCausalLM", "max_context_length": 32768, "num_hidden_layers": 48, "hidden_size": 5120, "num_attention_heads": 40, "num_key_value_heads": 8, "head_dim": 128, "tool_calling_supported": true},
-      "quality": {"chat": 79, "reasoning": 77, "coding": 91, "agent": 85, "long_context": 77},
+      "canonical_name": "Qwen2.5-Coder-14B",
+      "vendor": "Alibaba",
+      "organization": "Qwen",
+      "series": "Qwen2.5-Coder",
+      "parameter_count_total": 14700000000,
+      "task_tags": [
+        "chat",
+        "coding",
+        "agent"
+      ],
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "release": {
+        "canonical_repo_id": "Qwen/Qwen2.5-Coder-14B-Instruct",
+        "display_name": "Qwen2.5-Coder-14B-Instruct",
+        "architecture": "Qwen2ForCausalLM",
+        "max_context_length": 32768,
+        "num_hidden_layers": 48,
+        "hidden_size": 5120,
+        "num_attention_heads": 40,
+        "num_key_value_heads": 8,
+        "head_dim": 128,
+        "tool_calling_supported": true
+      },
+      "quality": {
+        "chat": 79,
+        "reasoning": 77,
+        "coding": 91,
+        "agent": 85,
+        "long_context": 77
+      },
       "artifacts": [
-        {"format": "safetensors", "quantization": "AWQ", "dtype": "int4", "size_gib": 9.3, "bpw": 4.6},
-        {"format": "gguf", "quantization": "Q4_K_M", "dtype": "int4", "size_gib": 9.0, "bpw": 4.5}
+        {
+          "format": "safetensors",
+          "quantization": "AWQ",
+          "dtype": "int4",
+          "size_gib": 9.3,
+          "bpw": 4.6
+        },
+        {
+          "format": "gguf",
+          "quantization": "Q4_K_M",
+          "dtype": "int4",
+          "size_gib": 9.0,
+          "bpw": 4.5
+        }
       ]
     },
     {
-      "canonical_name": "DeepSeek-R1-Distill-Qwen-14B", "vendor": "DeepSeek", "organization": "deepseek-ai", "series": "DeepSeek-R1-Distill",
-      "parameter_count_total": 14700000000, "task_tags": ["chat", "reasoning", "coding"], "license": "MIT", "commercial_use": true,
-      "release": {"canonical_repo_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B", "display_name": "DeepSeek-R1-Distill-Qwen-14B", "architecture": "Qwen2ForCausalLM", "max_context_length": 32768, "num_hidden_layers": 48, "hidden_size": 5120, "num_attention_heads": 40, "num_key_value_heads": 8, "head_dim": 128, "reasoning_supported": true},
-      "quality": {"chat": 80, "reasoning": 92, "coding": 86, "agent": 73, "long_context": 75},
+      "canonical_name": "DeepSeek-R1-Distill-Qwen-14B",
+      "vendor": "DeepSeek",
+      "organization": "deepseek-ai",
+      "series": "DeepSeek-R1-Distill",
+      "parameter_count_total": 14700000000,
+      "task_tags": [
+        "chat",
+        "reasoning",
+        "coding"
+      ],
+      "license": "MIT",
+      "commercial_use": true,
+      "release": {
+        "canonical_repo_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+        "display_name": "DeepSeek-R1-Distill-Qwen-14B",
+        "architecture": "Qwen2ForCausalLM",
+        "max_context_length": 32768,
+        "num_hidden_layers": 48,
+        "hidden_size": 5120,
+        "num_attention_heads": 40,
+        "num_key_value_heads": 8,
+        "head_dim": 128,
+        "reasoning_supported": true
+      },
+      "quality": {
+        "chat": 80,
+        "reasoning": 92,
+        "coding": 86,
+        "agent": 73,
+        "long_context": 75
+      },
       "artifacts": [
-        {"format": "safetensors", "quantization": "AWQ", "dtype": "int4", "size_gib": 9.4, "bpw": 4.6},
-        {"format": "gguf", "quantization": "Q4_K_M", "dtype": "int4", "size_gib": 9.1, "bpw": 4.5}
+        {
+          "format": "safetensors",
+          "quantization": "AWQ",
+          "dtype": "int4",
+          "size_gib": 9.4,
+          "bpw": 4.6
+        },
+        {
+          "format": "gguf",
+          "quantization": "Q4_K_M",
+          "dtype": "int4",
+          "size_gib": 9.1,
+          "bpw": 4.5
+        }
       ]
     },
     {
-      "canonical_name": "GLM-4-9B-Chat", "vendor": "ZhipuAI", "organization": "ZhipuAI", "series": "GLM-4",
-      "parameter_count_total": 9400000000, "task_tags": ["chat", "agent", "long_context"], "license": "GLM-4", "commercial_use": false,
-      "release": {"canonical_repo_id": "ZhipuAI/glm-4-9b-chat", "display_name": "GLM-4-9B-Chat", "architecture": "Glm4ForCausalLM", "max_context_length": 131072, "num_hidden_layers": 40, "hidden_size": 4096, "num_attention_heads": 32, "num_key_value_heads": 2, "head_dim": 128, "tool_calling_supported": true},
-      "quality": {"chat": 84, "reasoning": 78, "coding": 76, "agent": 86, "long_context": 91},
-      "artifacts": [{"format": "safetensors", "quantization": "INT4", "dtype": "int4", "size_gib": 6.0, "bpw": 4.8}]
+      "canonical_name": "GLM-4-9B-Chat",
+      "vendor": "ZhipuAI",
+      "organization": "ZhipuAI",
+      "series": "GLM-4",
+      "parameter_count_total": 9400000000,
+      "task_tags": [
+        "chat",
+        "agent",
+        "long_context"
+      ],
+      "license": "GLM-4",
+      "commercial_use": false,
+      "release": {
+        "canonical_repo_id": "ZhipuAI/glm-4-9b-chat",
+        "display_name": "GLM-4-9B-Chat",
+        "architecture": "Glm4ForCausalLM",
+        "max_context_length": 131072,
+        "num_hidden_layers": 40,
+        "hidden_size": 4096,
+        "num_attention_heads": 32,
+        "num_key_value_heads": 2,
+        "head_dim": 128,
+        "tool_calling_supported": true
+      },
+      "quality": {
+        "chat": 84,
+        "reasoning": 78,
+        "coding": 76,
+        "agent": 86,
+        "long_context": 91
+      },
+      "artifacts": [
+        {
+          "format": "safetensors",
+          "quantization": "INT4",
+          "dtype": "int4",
+          "size_gib": 6.0,
+          "bpw": 4.8
+        }
+      ]
     },
     {
-      "canonical_name": "Qwen2.5-32B-Instruct", "vendor": "Alibaba", "organization": "Qwen", "series": "Qwen2.5",
-      "parameter_count_total": 32500000000, "task_tags": ["chat", "reasoning", "coding", "agent", "long_context"], "license": "Apache-2.0", "commercial_use": true,
-      "release": {"canonical_repo_id": "Qwen/Qwen2.5-32B-Instruct", "display_name": "Qwen2.5-32B-Instruct", "architecture": "Qwen2ForCausalLM", "max_context_length": 32768, "num_hidden_layers": 64, "hidden_size": 5120, "num_attention_heads": 40, "num_key_value_heads": 8, "head_dim": 128, "tool_calling_supported": true},
-      "quality": {"chat": 91, "reasoning": 88, "coding": 88, "agent": 88, "long_context": 83},
+      "canonical_name": "Qwen2.5-32B-Instruct",
+      "vendor": "Alibaba",
+      "organization": "Qwen",
+      "series": "Qwen2.5",
+      "parameter_count_total": 32500000000,
+      "task_tags": [
+        "chat",
+        "reasoning",
+        "coding",
+        "agent",
+        "long_context"
+      ],
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "release": {
+        "canonical_repo_id": "Qwen/Qwen2.5-32B-Instruct",
+        "display_name": "Qwen2.5-32B-Instruct",
+        "architecture": "Qwen2ForCausalLM",
+        "max_context_length": 32768,
+        "num_hidden_layers": 64,
+        "hidden_size": 5120,
+        "num_attention_heads": 40,
+        "num_key_value_heads": 8,
+        "head_dim": 128,
+        "tool_calling_supported": true
+      },
+      "quality": {
+        "chat": 91,
+        "reasoning": 88,
+        "coding": 88,
+        "agent": 88,
+        "long_context": 83
+      },
       "artifacts": [
-        {"format": "safetensors", "quantization": "AWQ", "dtype": "int4", "size_gib": 19.5, "bpw": 4.8},
-        {"format": "gguf", "quantization": "Q4_K_M", "dtype": "int4", "size_gib": 19.0, "bpw": 4.7}
+        {
+          "format": "safetensors",
+          "quantization": "AWQ",
+          "dtype": "int4",
+          "size_gib": 19.5,
+          "bpw": 4.8
+        },
+        {
+          "format": "gguf",
+          "quantization": "Q4_K_M",
+          "dtype": "int4",
+          "size_gib": 19.0,
+          "bpw": 4.7
+        }
+      ]
+    },
+    {
+      "canonical_name": "Qwen3-0.6B",
+      "vendor": "Alibaba",
+      "organization": "Qwen",
+      "series": "Qwen3",
+      "parameter_count_total": 751632384,
+      "parameter_count_active": null,
+      "is_moe": false,
+      "task_tags": [
+        "chat",
+        "reasoning",
+        "agent",
+        "long_context"
+      ],
+      "license": "apache-2.0",
+      "commercial_use": true,
+      "official": true,
+      "release": {
+        "canonical_repo_id": "Qwen/Qwen3-0.6B",
+        "display_name": "Qwen3-0.6B",
+        "architecture": "Qwen3ForCausalLM",
+        "release_date": "2025-04-27",
+        "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+        "max_context_length": 40960,
+        "num_hidden_layers": 28,
+        "hidden_size": 1024,
+        "num_attention_heads": 16,
+        "num_key_value_heads": 8,
+        "head_dim": 128,
+        "intermediate_size": 3072,
+        "num_experts": null,
+        "num_experts_per_token": null,
+        "vocab_size": 151936,
+        "chat_template_available": true,
+        "tool_calling_supported": true,
+        "reasoning_supported": true,
+        "metadata_confidence": "huggingface_api_high"
+      },
+      "artifacts": [
+        {
+          "format": "safetensors",
+          "quantization": "BF16",
+          "dtype": "bf16",
+          "size_gib": 1.4000575318932533,
+          "bpw": 16.0,
+          "filename": "model.safetensors",
+          "source": "huggingface_api",
+          "official": true,
+          "download_url_internal": "/models/Qwen/Qwen3-0.6B"
+        }
+      ]
+    },
+    {
+      "canonical_name": "Qwen3-1.7B",
+      "vendor": "Alibaba",
+      "organization": "Qwen",
+      "series": "Qwen3",
+      "parameter_count_total": 2031739904,
+      "parameter_count_active": null,
+      "is_moe": false,
+      "task_tags": [
+        "chat",
+        "reasoning",
+        "agent",
+        "long_context"
+      ],
+      "license": "apache-2.0",
+      "commercial_use": true,
+      "official": true,
+      "release": {
+        "canonical_repo_id": "Qwen/Qwen3-1.7B",
+        "display_name": "Qwen3-1.7B",
+        "architecture": "Qwen3ForCausalLM",
+        "release_date": "2025-04-27",
+        "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "max_context_length": 40960,
+        "num_hidden_layers": 28,
+        "hidden_size": 2048,
+        "num_attention_heads": 16,
+        "num_key_value_heads": 8,
+        "head_dim": 128,
+        "intermediate_size": 6144,
+        "num_experts": null,
+        "num_experts_per_token": null,
+        "vocab_size": 151936,
+        "chat_template_available": true,
+        "tool_calling_supported": true,
+        "reasoning_supported": true,
+        "metadata_confidence": "huggingface_api_high"
+      },
+      "artifacts": [
+        {
+          "format": "safetensors",
+          "quantization": "BF16",
+          "dtype": "bf16",
+          "size_gib": 3.7844438031315804,
+          "bpw": 16.0,
+          "filename": "model.safetensors.index.json",
+          "source": "huggingface_api",
+          "official": true,
+          "download_url_internal": "/models/Qwen/Qwen3-1.7B"
+        }
+      ]
+    },
+    {
+      "canonical_name": "Qwen3-4B",
+      "vendor": "Alibaba",
+      "organization": "Qwen",
+      "series": "Qwen3",
+      "parameter_count_total": 4022468096,
+      "parameter_count_active": null,
+      "is_moe": false,
+      "task_tags": [
+        "chat",
+        "reasoning",
+        "agent",
+        "long_context"
+      ],
+      "license": "apache-2.0",
+      "commercial_use": true,
+      "official": true,
+      "release": {
+        "canonical_repo_id": "Qwen/Qwen3-4B",
+        "display_name": "Qwen3-4B",
+        "architecture": "Qwen3ForCausalLM",
+        "release_date": "2025-04-27",
+        "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+        "max_context_length": 40960,
+        "num_hidden_layers": 36,
+        "hidden_size": 2560,
+        "num_attention_heads": 32,
+        "num_key_value_heads": 8,
+        "head_dim": 128,
+        "intermediate_size": 9728,
+        "num_experts": null,
+        "num_experts_per_token": null,
+        "vocab_size": 151936,
+        "chat_template_available": true,
+        "tool_calling_supported": true,
+        "reasoning_supported": true,
+        "metadata_confidence": "huggingface_api_high"
+      },
+      "artifacts": [
+        {
+          "format": "safetensors",
+          "quantization": "BF16",
+          "dtype": "bf16",
+          "size_gib": 7.492473348975182,
+          "bpw": 16.0,
+          "filename": "model.safetensors.index.json",
+          "source": "huggingface_api",
+          "official": true,
+          "download_url_internal": "/models/Qwen/Qwen3-4B"
+        }
+      ]
+    },
+    {
+      "canonical_name": "Qwen3-14B",
+      "vendor": "Alibaba",
+      "organization": "Qwen",
+      "series": "Qwen3",
+      "parameter_count_total": 14768307200,
+      "parameter_count_active": null,
+      "is_moe": false,
+      "task_tags": [
+        "chat",
+        "reasoning",
+        "agent",
+        "long_context"
+      ],
+      "license": "apache-2.0",
+      "commercial_use": true,
+      "official": true,
+      "release": {
+        "canonical_repo_id": "Qwen/Qwen3-14B",
+        "display_name": "Qwen3-14B",
+        "architecture": "Qwen3ForCausalLM",
+        "release_date": "2025-04-27",
+        "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+        "max_context_length": 40960,
+        "num_hidden_layers": 40,
+        "hidden_size": 5120,
+        "num_attention_heads": 40,
+        "num_key_value_heads": 8,
+        "head_dim": 128,
+        "intermediate_size": 17408,
+        "num_experts": null,
+        "num_experts_per_token": null,
+        "vocab_size": 151936,
+        "chat_template_available": true,
+        "tool_calling_supported": true,
+        "reasoning_supported": true,
+        "metadata_confidence": "huggingface_api_high"
+      },
+      "artifacts": [
+        {
+          "format": "safetensors",
+          "quantization": "BF16",
+          "dtype": "bf16",
+          "size_gib": 27.50816348940134,
+          "bpw": 16.0,
+          "filename": "model.safetensors.index.json",
+          "source": "huggingface_api",
+          "official": true,
+          "download_url_internal": "/models/Qwen/Qwen3-14B"
+        }
+      ]
+    },
+    {
+      "canonical_name": "Qwen3-32B",
+      "vendor": "Alibaba",
+      "organization": "Qwen",
+      "series": "Qwen3",
+      "parameter_count_total": 32762123264,
+      "parameter_count_active": null,
+      "is_moe": false,
+      "task_tags": [
+        "chat",
+        "reasoning",
+        "agent",
+        "long_context"
+      ],
+      "license": "apache-2.0",
+      "commercial_use": true,
+      "official": true,
+      "release": {
+        "canonical_repo_id": "Qwen/Qwen3-32B",
+        "display_name": "Qwen3-32B",
+        "architecture": "Qwen3ForCausalLM",
+        "release_date": "2025-04-27",
+        "revision": "9216db5781bf21249d130ec9da846c4624c16137",
+        "max_context_length": 40960,
+        "num_hidden_layers": 64,
+        "hidden_size": 5120,
+        "num_attention_heads": 64,
+        "num_key_value_heads": 8,
+        "head_dim": 128,
+        "intermediate_size": 25600,
+        "num_experts": null,
+        "num_experts_per_token": null,
+        "vocab_size": 151936,
+        "chat_template_available": true,
+        "tool_calling_supported": true,
+        "reasoning_supported": true,
+        "metadata_confidence": "huggingface_api_high"
+      },
+      "artifacts": [
+        {
+          "format": "safetensors",
+          "quantization": "BF16",
+          "dtype": "bf16",
+          "size_gib": 61.02428637444973,
+          "bpw": 16.0,
+          "filename": "model.safetensors.index.json",
+          "source": "huggingface_api",
+          "official": true,
+          "download_url_internal": "/models/Qwen/Qwen3-32B"
+        }
+      ]
+    },
+    {
+      "canonical_name": "Qwen3-30B-A3B",
+      "vendor": "Alibaba",
+      "organization": "Qwen",
+      "series": "Qwen3",
+      "parameter_count_total": 30532122624,
+      "parameter_count_active": null,
+      "is_moe": true,
+      "task_tags": [
+        "chat",
+        "reasoning",
+        "agent",
+        "long_context"
+      ],
+      "license": "apache-2.0",
+      "commercial_use": true,
+      "official": true,
+      "release": {
+        "canonical_repo_id": "Qwen/Qwen3-30B-A3B",
+        "display_name": "Qwen3-30B-A3B",
+        "architecture": "Qwen3MoeForCausalLM",
+        "release_date": "2025-04-27",
+        "revision": "ad44e777bcd18fa416d9da3bd8f70d33ebb85d39",
+        "max_context_length": 40960,
+        "num_hidden_layers": 48,
+        "hidden_size": 2048,
+        "num_attention_heads": 32,
+        "num_key_value_heads": 4,
+        "head_dim": 128,
+        "intermediate_size": 6144,
+        "num_experts": 128,
+        "num_experts_per_token": 8,
+        "vocab_size": 151936,
+        "chat_template_available": true,
+        "tool_calling_supported": true,
+        "reasoning_supported": true,
+        "metadata_confidence": "huggingface_api_high"
+      },
+      "artifacts": [
+        {
+          "format": "safetensors",
+          "quantization": "BF16",
+          "dtype": "bf16",
+          "size_gib": 56.87268045544624,
+          "bpw": 16.0,
+          "filename": "model.safetensors.index.json",
+          "source": "huggingface_api",
+          "official": true,
+          "download_url_internal": "/models/Qwen/Qwen3-30B-A3B"
+        }
+      ]
+    },
+    {
+      "canonical_name": "Qwen3-235B-A22B",
+      "vendor": "Alibaba",
+      "organization": "Qwen",
+      "series": "Qwen3",
+      "parameter_count_total": 235093634560,
+      "parameter_count_active": null,
+      "is_moe": true,
+      "task_tags": [
+        "chat",
+        "reasoning",
+        "agent",
+        "long_context"
+      ],
+      "license": "apache-2.0",
+      "commercial_use": true,
+      "official": true,
+      "release": {
+        "canonical_repo_id": "Qwen/Qwen3-235B-A22B",
+        "display_name": "Qwen3-235B-A22B",
+        "architecture": "Qwen3MoeForCausalLM",
+        "release_date": "2025-04-27",
+        "revision": "8efa61729e24bd65b1d152b5ab5409052aa80e65",
+        "max_context_length": 40960,
+        "num_hidden_layers": 94,
+        "hidden_size": 4096,
+        "num_attention_heads": 64,
+        "num_key_value_heads": 4,
+        "head_dim": 128,
+        "intermediate_size": 12288,
+        "num_experts": 128,
+        "num_experts_per_token": 8,
+        "vocab_size": 151936,
+        "chat_template_available": true,
+        "tool_calling_supported": true,
+        "reasoning_supported": true,
+        "metadata_confidence": "huggingface_api_high"
+      },
+      "artifacts": [
+        {
+          "format": "safetensors",
+          "quantization": "BF16",
+          "dtype": "bf16",
+          "size_gib": 163.59492149204016,
+          "bpw": 16.0,
+          "filename": "model-00001-of-00118.safetensors",
+          "source": "huggingface_api",
+          "official": true,
+          "download_url_internal": "/models/Qwen/Qwen3-235B-A22B"
+        }
+      ]
+    },
+    {
+      "canonical_name": "Qwen3-Coder-30B-A3B-Instruct",
+      "vendor": "Alibaba",
+      "organization": "Qwen",
+      "series": "Qwen3",
+      "parameter_count_total": 30532122624,
+      "parameter_count_active": null,
+      "is_moe": true,
+      "task_tags": [
+        "chat",
+        "reasoning",
+        "coding",
+        "agent",
+        "long_context"
+      ],
+      "license": "apache-2.0",
+      "commercial_use": true,
+      "official": true,
+      "release": {
+        "canonical_repo_id": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+        "display_name": "Qwen3-Coder-30B-A3B-Instruct",
+        "architecture": "Qwen3MoeForCausalLM",
+        "release_date": "2025-07-31",
+        "revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
+        "max_context_length": 262144,
+        "num_hidden_layers": 48,
+        "hidden_size": 2048,
+        "num_attention_heads": 32,
+        "num_key_value_heads": 4,
+        "head_dim": 128,
+        "intermediate_size": 6144,
+        "num_experts": 128,
+        "num_experts_per_token": 8,
+        "vocab_size": 151936,
+        "chat_template_available": true,
+        "tool_calling_supported": true,
+        "reasoning_supported": true,
+        "metadata_confidence": "huggingface_api_high"
+      },
+      "artifacts": [
+        {
+          "format": "safetensors",
+          "quantization": "BF16",
+          "dtype": "bf16",
+          "size_gib": 56.872680462896824,
+          "bpw": 16.0,
+          "filename": "model.safetensors.index.json",
+          "source": "huggingface_api",
+          "official": true,
+          "download_url_internal": "/models/Qwen/Qwen3-Coder-30B-A3B-Instruct"
+        }
+      ]
+    },
+    {
+      "canonical_name": "Qwen2.5-7B-Instruct",
+      "vendor": "Alibaba",
+      "organization": "Qwen",
+      "series": "Qwen2.5",
+      "parameter_count_total": 7615616512,
+      "parameter_count_active": null,
+      "is_moe": false,
+      "task_tags": [
+        "chat",
+        "agent",
+        "long_context"
+      ],
+      "license": "apache-2.0",
+      "commercial_use": true,
+      "official": true,
+      "release": {
+        "canonical_repo_id": "Qwen/Qwen2.5-7B-Instruct",
+        "display_name": "Qwen2.5-7B-Instruct",
+        "architecture": "Qwen2ForCausalLM",
+        "release_date": "2024-09-16",
+        "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+        "max_context_length": 32768,
+        "num_hidden_layers": 28,
+        "hidden_size": 3584,
+        "num_attention_heads": 28,
+        "num_key_value_heads": 4,
+        "head_dim": 128,
+        "intermediate_size": 18944,
+        "num_experts": null,
+        "num_experts_per_token": null,
+        "vocab_size": 152064,
+        "chat_template_available": true,
+        "tool_calling_supported": true,
+        "reasoning_supported": false,
+        "metadata_confidence": "huggingface_api_high"
+      },
+      "artifacts": [
+        {
+          "format": "safetensors",
+          "quantization": "BF16",
+          "dtype": "bf16",
+          "size_gib": 14.18522734940052,
+          "bpw": 16.0,
+          "filename": "model.safetensors.index.json",
+          "source": "huggingface_api",
+          "official": true,
+          "download_url_internal": "/models/Qwen/Qwen2.5-7B-Instruct"
+        }
+      ]
+    },
+    {
+      "canonical_name": "DeepSeek-R1",
+      "vendor": "DeepSeek",
+      "organization": "deepseek-ai",
+      "series": "DeepSeek",
+      "parameter_count_total": 684531386000,
+      "parameter_count_active": null,
+      "is_moe": true,
+      "task_tags": [
+        "chat",
+        "reasoning",
+        "coding",
+        "long_context"
+      ],
+      "license": "mit",
+      "commercial_use": true,
+      "official": true,
+      "release": {
+        "canonical_repo_id": "deepseek-ai/DeepSeek-R1",
+        "display_name": "DeepSeek-R1",
+        "architecture": "DeepseekV3ForCausalLM",
+        "release_date": "2025-01-20",
+        "revision": "56d4cbbb4d29f4355bab4b9a39ccb717a14ad5ad",
+        "max_context_length": 163840,
+        "num_hidden_layers": 61,
+        "hidden_size": 7168,
+        "num_attention_heads": 128,
+        "num_key_value_heads": 128,
+        "head_dim": 56,
+        "intermediate_size": 18432,
+        "num_experts": 256,
+        "num_experts_per_token": 8,
+        "vocab_size": 129280,
+        "chat_template_available": true,
+        "tool_calling_supported": true,
+        "reasoning_supported": true,
+        "metadata_confidence": "huggingface_api_high"
+      },
+      "artifacts": [
+        {
+          "format": "safetensors",
+          "quantization": "FP8",
+          "dtype": "fp8",
+          "size_gib": 164.0701789446175,
+          "bpw": 8.0,
+          "filename": "model-00001-of-000163.safetensors",
+          "source": "huggingface_api",
+          "official": true,
+          "download_url_internal": "/models/deepseek-ai/DeepSeek-R1"
+        }
+      ]
+    },
+    {
+      "canonical_name": "DeepSeek-R1-0528-Qwen3-8B",
+      "vendor": "DeepSeek",
+      "organization": "deepseek-ai",
+      "series": "DeepSeek",
+      "parameter_count_total": 8190735360,
+      "parameter_count_active": null,
+      "is_moe": false,
+      "task_tags": [
+        "chat",
+        "reasoning",
+        "coding",
+        "agent",
+        "long_context"
+      ],
+      "license": "mit",
+      "commercial_use": true,
+      "official": true,
+      "release": {
+        "canonical_repo_id": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+        "display_name": "DeepSeek-R1-0528-Qwen3-8B",
+        "architecture": "Qwen3ForCausalLM",
+        "release_date": "2025-05-29",
+        "revision": "6e8885a6ff5c1dc5201574c8fd700323f23c25fa",
+        "max_context_length": 131072,
+        "num_hidden_layers": 36,
+        "hidden_size": 4096,
+        "num_attention_heads": 32,
+        "num_key_value_heads": 8,
+        "head_dim": 128,
+        "intermediate_size": 12288,
+        "num_experts": null,
+        "num_experts_per_token": null,
+        "vocab_size": 151936,
+        "chat_template_available": true,
+        "tool_calling_supported": true,
+        "reasoning_supported": true,
+        "metadata_confidence": "huggingface_api_high"
+      },
+      "artifacts": [
+        {
+          "format": "safetensors",
+          "quantization": "BF16",
+          "dtype": "bf16",
+          "size_gib": 15.256476398557425,
+          "bpw": 16.0,
+          "filename": "model.safetensors.index.json",
+          "source": "huggingface_api",
+          "official": true,
+          "download_url_internal": "/models/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B"
+        }
+      ]
+    },
+    {
+      "canonical_name": "DeepSeek-R1-Distill-Qwen-7B",
+      "vendor": "DeepSeek",
+      "organization": "deepseek-ai",
+      "series": "DeepSeek",
+      "parameter_count_total": 7615616512,
+      "parameter_count_active": null,
+      "is_moe": false,
+      "task_tags": [
+        "chat",
+        "reasoning",
+        "coding",
+        "long_context"
+      ],
+      "license": "mit",
+      "commercial_use": true,
+      "official": true,
+      "release": {
+        "canonical_repo_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+        "display_name": "DeepSeek-R1-Distill-Qwen-7B",
+        "architecture": "Qwen2ForCausalLM",
+        "release_date": "2025-01-20",
+        "revision": "916b56a44061fd5cd7d6a8fb632557ed4f724f60",
+        "max_context_length": 131072,
+        "num_hidden_layers": 28,
+        "hidden_size": 3584,
+        "num_attention_heads": 28,
+        "num_key_value_heads": 4,
+        "head_dim": 128,
+        "intermediate_size": 18944,
+        "num_experts": null,
+        "num_experts_per_token": null,
+        "vocab_size": 152064,
+        "chat_template_available": true,
+        "tool_calling_supported": true,
+        "reasoning_supported": true,
+        "metadata_confidence": "huggingface_api_high"
+      },
+      "artifacts": [
+        {
+          "format": "safetensors",
+          "quantization": "BF16",
+          "dtype": "bf16",
+          "size_gib": 14.185227314010262,
+          "bpw": 16.0,
+          "filename": "model.safetensors.index.json",
+          "source": "huggingface_api",
+          "official": true,
+          "download_url_internal": "/models/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B"
+        }
+      ]
+    },
+    {
+      "canonical_name": "DeepSeek-R1-Distill-Qwen-32B",
+      "vendor": "DeepSeek",
+      "organization": "deepseek-ai",
+      "series": "DeepSeek",
+      "parameter_count_total": 32763876352,
+      "parameter_count_active": null,
+      "is_moe": false,
+      "task_tags": [
+        "chat",
+        "reasoning",
+        "coding",
+        "long_context"
+      ],
+      "license": "mit",
+      "commercial_use": true,
+      "official": true,
+      "release": {
+        "canonical_repo_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
+        "display_name": "DeepSeek-R1-Distill-Qwen-32B",
+        "architecture": "Qwen2ForCausalLM",
+        "release_date": "2025-01-20",
+        "revision": "711ad2ea6aa40cfca18895e8aca02ab92df1a746",
+        "max_context_length": 131072,
+        "num_hidden_layers": 64,
+        "hidden_size": 5120,
+        "num_attention_heads": 40,
+        "num_key_value_heads": 8,
+        "head_dim": 128,
+        "intermediate_size": 27648,
+        "num_experts": null,
+        "num_experts_per_token": null,
+        "vocab_size": 152064,
+        "chat_template_available": true,
+        "tool_calling_supported": true,
+        "reasoning_supported": true,
+        "metadata_confidence": "huggingface_api_high"
+      },
+      "artifacts": [
+        {
+          "format": "safetensors",
+          "quantization": "BF16",
+          "dtype": "bf16",
+          "size_gib": 61.02755808457732,
+          "bpw": 16.0,
+          "filename": "model.safetensors.index.json",
+          "source": "huggingface_api",
+          "official": true,
+          "download_url_internal": "/models/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B"
+        }
+      ]
+    },
+    {
+      "canonical_name": "DeepSeek-V3",
+      "vendor": "DeepSeek",
+      "organization": "deepseek-ai",
+      "series": "DeepSeek",
+      "parameter_count_total": 684531386000,
+      "parameter_count_active": null,
+      "is_moe": true,
+      "task_tags": [
+        "chat",
+        "coding",
+        "long_context"
+      ],
+      "license": "unknown",
+      "commercial_use": false,
+      "official": true,
+      "release": {
+        "canonical_repo_id": "deepseek-ai/DeepSeek-V3",
+        "display_name": "DeepSeek-V3",
+        "architecture": "DeepseekV3ForCausalLM",
+        "release_date": "2024-12-25",
+        "revision": "e815299b0bcbac849fa540c768ef21845365c9eb",
+        "max_context_length": 163840,
+        "num_hidden_layers": 61,
+        "hidden_size": 7168,
+        "num_attention_heads": 128,
+        "num_key_value_heads": 128,
+        "head_dim": 56,
+        "intermediate_size": 18432,
+        "num_experts": 256,
+        "num_experts_per_token": 8,
+        "vocab_size": 129280,
+        "chat_template_available": true,
+        "tool_calling_supported": true,
+        "reasoning_supported": false,
+        "metadata_confidence": "huggingface_api_high"
+      },
+      "artifacts": [
+        {
+          "format": "safetensors",
+          "quantization": "FP8",
+          "dtype": "fp8",
+          "size_gib": 114.36003007926047,
+          "bpw": 8.0,
+          "filename": "model-00001-of-000163.safetensors",
+          "source": "huggingface_api",
+          "official": true,
+          "download_url_internal": "/models/deepseek-ai/DeepSeek-V3"
+        }
+      ]
+    },
+    {
+      "canonical_name": "DeepSeek-V3-0324",
+      "vendor": "DeepSeek",
+      "organization": "deepseek-ai",
+      "series": "DeepSeek",
+      "parameter_count_total": 684531386000,
+      "parameter_count_active": null,
+      "is_moe": true,
+      "task_tags": [
+        "chat",
+        "coding",
+        "long_context"
+      ],
+      "license": "mit",
+      "commercial_use": true,
+      "official": true,
+      "release": {
+        "canonical_repo_id": "deepseek-ai/DeepSeek-V3-0324",
+        "display_name": "DeepSeek-V3-0324",
+        "architecture": "DeepseekV3ForCausalLM",
+        "release_date": "2025-03-24",
+        "revision": "e9b33add76883f293d6bf61f6bd89b497e80e335",
+        "max_context_length": 163840,
+        "num_hidden_layers": 61,
+        "hidden_size": 7168,
+        "num_attention_heads": 128,
+        "num_key_value_heads": 128,
+        "head_dim": 56,
+        "intermediate_size": 18432,
+        "num_experts": 256,
+        "num_experts_per_token": 8,
+        "vocab_size": 129280,
+        "chat_template_available": true,
+        "tool_calling_supported": true,
+        "reasoning_supported": false,
+        "metadata_confidence": "huggingface_api_high"
+      },
+      "artifacts": [
+        {
+          "format": "safetensors",
+          "quantization": "FP8",
+          "dtype": "fp8",
+          "size_gib": 168.07705502584577,
+          "bpw": 8.0,
+          "filename": "model-00001-of-000163.safetensors",
+          "source": "huggingface_api",
+          "official": true,
+          "download_url_internal": "/models/deepseek-ai/DeepSeek-V3-0324"
+        }
+      ]
+    },
+    {
+      "canonical_name": "DeepSeek-V3.2",
+      "vendor": "DeepSeek",
+      "organization": "deepseek-ai",
+      "series": "DeepSeek",
+      "parameter_count_total": 685396921376,
+      "parameter_count_active": null,
+      "is_moe": true,
+      "task_tags": [
+        "chat",
+        "coding",
+        "long_context"
+      ],
+      "license": "mit",
+      "commercial_use": true,
+      "official": true,
+      "release": {
+        "canonical_repo_id": "deepseek-ai/DeepSeek-V3.2",
+        "display_name": "DeepSeek-V3.2",
+        "architecture": "DeepseekV32ForCausalLM",
+        "release_date": "2025-12-01",
+        "revision": "a7e62ac04ecb2c0a54d736dc46601c5606cf10a6",
+        "max_context_length": 163840,
+        "num_hidden_layers": 61,
+        "hidden_size": 7168,
+        "num_attention_heads": 128,
+        "num_key_value_heads": 128,
+        "head_dim": 56,
+        "intermediate_size": 18432,
+        "num_experts": 256,
+        "num_experts_per_token": 8,
+        "vocab_size": 129280,
+        "chat_template_available": false,
+        "tool_calling_supported": false,
+        "reasoning_supported": false,
+        "metadata_confidence": "huggingface_api_high"
+      },
+      "artifacts": [
+        {
+          "format": "safetensors",
+          "quantization": "FP8",
+          "dtype": "fp8",
+          "size_gib": 78.39156249258667,
+          "bpw": 8.0,
+          "filename": "model-00001-of-000163.safetensors",
+          "source": "huggingface_api",
+          "official": true,
+          "download_url_internal": "/models/deepseek-ai/DeepSeek-V3.2"
+        }
+      ]
+    },
+    {
+      "canonical_name": "DeepSeek-V4-Flash",
+      "vendor": "DeepSeek",
+      "organization": "deepseek-ai",
+      "series": "DeepSeek",
+      "parameter_count_total": 290944616402,
+      "parameter_count_active": null,
+      "is_moe": true,
+      "task_tags": [
+        "chat",
+        "coding",
+        "long_context"
+      ],
+      "license": "mit",
+      "commercial_use": true,
+      "official": true,
+      "release": {
+        "canonical_repo_id": "deepseek-ai/DeepSeek-V4-Flash",
+        "display_name": "DeepSeek-V4-Flash",
+        "architecture": "DeepseekV4ForCausalLM",
+        "release_date": "2026-04-22",
+        "revision": "60d8d70770c6776ff598c94bb586a859a38244f1",
+        "max_context_length": 1048576,
+        "num_hidden_layers": 43,
+        "hidden_size": 4096,
+        "num_attention_heads": 64,
+        "num_key_value_heads": 1,
+        "head_dim": 512,
+        "intermediate_size": null,
+        "num_experts": 256,
+        "num_experts_per_token": 6,
+        "vocab_size": 129280,
+        "chat_template_available": false,
+        "tool_calling_supported": false,
+        "reasoning_supported": false,
+        "metadata_confidence": "huggingface_api_high"
+      },
+      "artifacts": [
+        {
+          "format": "safetensors",
+          "quantization": "FP8",
+          "dtype": "fp8",
+          "size_gib": 70.98270075023174,
+          "bpw": 8.0,
+          "filename": "model-00001-of-00046.safetensors",
+          "source": "huggingface_api",
+          "official": true,
+          "download_url_internal": "/models/deepseek-ai/DeepSeek-V4-Flash"
+        }
+      ]
+    },
+    {
+      "canonical_name": "DeepSeek-V4-Pro",
+      "vendor": "DeepSeek",
+      "organization": "deepseek-ai",
+      "series": "DeepSeek",
+      "parameter_count_total": 1598839674782,
+      "parameter_count_active": null,
+      "is_moe": true,
+      "task_tags": [
+        "chat",
+        "coding",
+        "long_context"
+      ],
+      "license": "mit",
+      "commercial_use": true,
+      "official": true,
+      "release": {
+        "canonical_repo_id": "deepseek-ai/DeepSeek-V4-Pro",
+        "display_name": "DeepSeek-V4-Pro",
+        "architecture": "DeepseekV4ForCausalLM",
+        "release_date": "2026-04-22",
+        "revision": "b5968e9190ef611bbf34a7229255be88a0e937c1",
+        "max_context_length": 1048576,
+        "num_hidden_layers": 61,
+        "hidden_size": 7168,
+        "num_attention_heads": 128,
+        "num_key_value_heads": 1,
+        "head_dim": 512,
+        "intermediate_size": null,
+        "num_experts": 384,
+        "num_experts_per_token": 6,
+        "vocab_size": 129280,
+        "chat_template_available": false,
+        "tool_calling_supported": false,
+        "reasoning_supported": false,
+        "metadata_confidence": "huggingface_api_high"
+      },
+      "artifacts": [
+        {
+          "format": "safetensors",
+          "quantization": "FP8",
+          "dtype": "fp8",
+          "size_gib": 273.3094305694103,
+          "bpw": 8.0,
+          "filename": "model-00001-of-00064.safetensors",
+          "source": "huggingface_api",
+          "official": true,
+          "download_url_internal": "/models/deepseek-ai/DeepSeek-V4-Pro"
+        }
+      ]
+    },
+    {
+      "canonical_name": "GLM-4.5-Air",
+      "vendor": "ZhipuAI",
+      "organization": "zai-org",
+      "series": "GLM",
+      "parameter_count_total": 110468824832,
+      "parameter_count_active": null,
+      "is_moe": true,
+      "task_tags": [
+        "chat",
+        "coding",
+        "agent",
+        "long_context"
+      ],
+      "license": "mit",
+      "commercial_use": true,
+      "official": true,
+      "release": {
+        "canonical_repo_id": "zai-org/GLM-4.5-Air",
+        "display_name": "GLM-4.5-Air",
+        "architecture": "Glm4MoeForCausalLM",
+        "release_date": "2025-07-20",
+        "revision": "a24ceef6ce4f3536971efe9b778bdaa1bab18daa",
+        "max_context_length": 131072,
+        "num_hidden_layers": 46,
+        "hidden_size": 4096,
+        "num_attention_heads": 96,
+        "num_key_value_heads": 8,
+        "head_dim": 128,
+        "intermediate_size": 10944,
+        "num_experts": 128,
+        "num_experts_per_token": 8,
+        "vocab_size": 151552,
+        "chat_template_available": false,
+        "tool_calling_supported": false,
+        "reasoning_supported": false,
+        "metadata_confidence": "huggingface_api_high"
+      },
+      "artifacts": [
+        {
+          "format": "safetensors",
+          "quantization": "BF16",
+          "dtype": "bf16",
+          "size_gib": 194.66849200427532,
+          "bpw": 16.0,
+          "filename": "model-00001-of-00047.safetensors",
+          "source": "huggingface_api",
+          "official": true,
+          "download_url_internal": "/models/zai-org/GLM-4.5-Air"
+        }
+      ]
+    },
+    {
+      "canonical_name": "GLM-4.7-Flash",
+      "vendor": "ZhipuAI",
+      "organization": "zai-org",
+      "series": "GLM",
+      "parameter_count_total": 31221488576,
+      "parameter_count_active": null,
+      "is_moe": true,
+      "task_tags": [
+        "chat",
+        "reasoning",
+        "coding",
+        "agent",
+        "long_context"
+      ],
+      "license": "mit",
+      "commercial_use": true,
+      "official": true,
+      "release": {
+        "canonical_repo_id": "zai-org/GLM-4.7-Flash",
+        "display_name": "GLM-4.7-Flash",
+        "architecture": "Glm4MoeLiteForCausalLM",
+        "release_date": "2026-01-19",
+        "revision": "7dd20894a642a0aa287e9827cb1a1f7f91386b67",
+        "max_context_length": 202752,
+        "num_hidden_layers": 47,
+        "hidden_size": 2048,
+        "num_attention_heads": 20,
+        "num_key_value_heads": 20,
+        "head_dim": 102,
+        "intermediate_size": 10240,
+        "num_experts": 64,
+        "num_experts_per_token": 4,
+        "vocab_size": 154880,
+        "chat_template_available": false,
+        "tool_calling_supported": false,
+        "reasoning_supported": true,
+        "metadata_confidence": "huggingface_api_high"
+      },
+      "artifacts": [
+        {
+          "format": "safetensors",
+          "quantization": "BF16",
+          "dtype": "bf16",
+          "size_gib": 49.85808766633272,
+          "bpw": 16.0,
+          "filename": "model-00001-of-00048.safetensors",
+          "source": "huggingface_api",
+          "official": true,
+          "download_url_internal": "/models/zai-org/GLM-4.7-Flash"
+        }
+      ]
+    },
+    {
+      "canonical_name": "GLM-5.2",
+      "vendor": "ZhipuAI",
+      "organization": "zai-org",
+      "series": "GLM",
+      "parameter_count_total": 753329940480,
+      "parameter_count_active": null,
+      "is_moe": true,
+      "task_tags": [
+        "chat",
+        "reasoning",
+        "coding",
+        "agent",
+        "long_context"
+      ],
+      "license": "mit",
+      "commercial_use": true,
+      "official": true,
+      "release": {
+        "canonical_repo_id": "zai-org/GLM-5.2",
+        "display_name": "GLM-5.2",
+        "architecture": "GlmMoeDsaForCausalLM",
+        "release_date": "2026-06-16",
+        "revision": "b4734de4facf877f85769a911abafc5283eab3d9",
+        "max_context_length": 1048576,
+        "num_hidden_layers": 78,
+        "hidden_size": 6144,
+        "num_attention_heads": 64,
+        "num_key_value_heads": 64,
+        "head_dim": 192,
+        "intermediate_size": 12288,
+        "num_experts": 256,
+        "num_experts_per_token": 8,
+        "vocab_size": 154880,
+        "chat_template_available": false,
+        "tool_calling_supported": false,
+        "reasoning_supported": true,
+        "metadata_confidence": "huggingface_api_high"
+      },
+      "artifacts": [
+        {
+          "format": "safetensors",
+          "quantization": "BF16",
+          "dtype": "bf16",
+          "size_gib": 194.70738454163074,
+          "bpw": 16.0,
+          "filename": "model-00001-of-00282.safetensors",
+          "source": "huggingface_api",
+          "official": true,
+          "download_url_internal": "/models/zai-org/GLM-5.2"
+        }
+      ]
+    },
+    {
+      "canonical_name": "GLM-5.2-FP8",
+      "vendor": "ZhipuAI",
+      "organization": "zai-org",
+      "series": "GLM",
+      "parameter_count_total": 753375793584,
+      "parameter_count_active": null,
+      "is_moe": true,
+      "task_tags": [
+        "chat",
+        "reasoning",
+        "coding",
+        "agent",
+        "long_context"
+      ],
+      "license": "mit",
+      "commercial_use": true,
+      "official": true,
+      "release": {
+        "canonical_repo_id": "zai-org/GLM-5.2-FP8",
+        "display_name": "GLM-5.2-FP8",
+        "architecture": "GlmMoeDsaForCausalLM",
+        "release_date": "2026-06-16",
+        "revision": "ba978f7d347eaf65d22f1a86833408afdb953541",
+        "max_context_length": 1048576,
+        "num_hidden_layers": 78,
+        "hidden_size": 6144,
+        "num_attention_heads": 64,
+        "num_key_value_heads": 64,
+        "head_dim": 192,
+        "intermediate_size": 12288,
+        "num_experts": 256,
+        "num_experts_per_token": 8,
+        "vocab_size": 154880,
+        "chat_template_available": false,
+        "tool_calling_supported": false,
+        "reasoning_supported": true,
+        "metadata_confidence": "huggingface_api_high"
+      },
+      "artifacts": [
+        {
+          "format": "safetensors",
+          "quantization": "FP8",
+          "dtype": "fp8",
+          "size_gib": 219.7852204144001,
+          "bpw": 8.0,
+          "filename": "model-00001-of-00141.safetensors",
+          "source": "huggingface_api",
+          "official": true,
+          "download_url_internal": "/models/zai-org/GLM-5.2-FP8"
+        }
+      ]
+    },
+    {
+      "canonical_name": "Kimi-K2-Instruct",
+      "vendor": "Moonshot AI",
+      "organization": "moonshotai",
+      "series": "Kimi",
+      "parameter_count_total": 1026470731056,
+      "parameter_count_active": null,
+      "is_moe": true,
+      "task_tags": [
+        "chat",
+        "coding",
+        "agent",
+        "long_context"
+      ],
+      "license": "other",
+      "commercial_use": false,
+      "official": true,
+      "release": {
+        "canonical_repo_id": "moonshotai/Kimi-K2-Instruct",
+        "display_name": "Kimi-K2-Instruct",
+        "architecture": "DeepseekV3ForCausalLM",
+        "release_date": "2025-07-11",
+        "revision": "fd1984e2b7a3350dbf7305fe73a4ede25c14de50",
+        "max_context_length": 131072,
+        "num_hidden_layers": 61,
+        "hidden_size": 7168,
+        "num_attention_heads": 64,
+        "num_key_value_heads": 64,
+        "head_dim": 112,
+        "intermediate_size": 18432,
+        "num_experts": 384,
+        "num_experts_per_token": 8,
+        "vocab_size": 163840,
+        "chat_template_available": false,
+        "tool_calling_supported": false,
+        "reasoning_supported": false,
+        "metadata_confidence": "huggingface_api_high"
+      },
+      "artifacts": [
+        {
+          "format": "safetensors",
+          "quantization": "FP8",
+          "dtype": "fp8",
+          "size_gib": 463.591619938612,
+          "bpw": 8.0,
+          "filename": "model-1-of-61.safetensors",
+          "source": "huggingface_api",
+          "official": true,
+          "download_url_internal": "/models/moonshotai/Kimi-K2-Instruct"
+        }
+      ]
+    },
+    {
+      "canonical_name": "Kimi-K2-Thinking",
+      "vendor": "Moonshot AI",
+      "organization": "moonshotai",
+      "series": "Kimi",
+      "parameter_count_total": 1058118284416,
+      "parameter_count_active": null,
+      "is_moe": true,
+      "task_tags": [
+        "chat",
+        "reasoning",
+        "coding",
+        "agent",
+        "long_context"
+      ],
+      "license": "other",
+      "commercial_use": false,
+      "official": true,
+      "release": {
+        "canonical_repo_id": "moonshotai/Kimi-K2-Thinking",
+        "display_name": "Kimi-K2-Thinking",
+        "architecture": "DeepseekV3ForCausalLM",
+        "release_date": "2025-11-04",
+        "revision": "a51ccc050d73dab088bf7b0e2dd9b30ae85a4e55",
+        "max_context_length": 262144,
+        "num_hidden_layers": 61,
+        "hidden_size": 7168,
+        "num_attention_heads": 64,
+        "num_key_value_heads": 64,
+        "head_dim": 112,
+        "intermediate_size": 18432,
+        "num_experts": 384,
+        "num_experts_per_token": 8,
+        "vocab_size": 163840,
+        "chat_template_available": false,
+        "tool_calling_supported": false,
+        "reasoning_supported": true,
+        "metadata_confidence": "huggingface_api_high"
+      },
+      "artifacts": [
+        {
+          "format": "safetensors",
+          "quantization": "BF16",
+          "dtype": "bf16",
+          "size_gib": 311.5282818078995,
+          "bpw": 16.0,
+          "filename": "model-00001-of-000062.safetensors",
+          "source": "huggingface_api",
+          "official": true,
+          "download_url_internal": "/models/moonshotai/Kimi-K2-Thinking"
+        }
+      ]
+    },
+    {
+      "canonical_name": "Kimi-Linear-48B-A3B-Instruct",
+      "vendor": "Moonshot AI",
+      "organization": "moonshotai",
+      "series": "Kimi",
+      "parameter_count_total": 49122681728,
+      "parameter_count_active": null,
+      "is_moe": true,
+      "task_tags": [
+        "chat",
+        "coding",
+        "agent",
+        "long_context"
+      ],
+      "license": "mit",
+      "commercial_use": true,
+      "official": true,
+      "release": {
+        "canonical_repo_id": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+        "display_name": "Kimi-Linear-48B-A3B-Instruct",
+        "architecture": "KimiLinearForCausalLM",
+        "release_date": "2025-10-30",
+        "revision": "e1df551a447157d4658b573f9a695d57658590e9",
+        "max_context_length": 1048576,
+        "num_hidden_layers": 27,
+        "hidden_size": 2304,
+        "num_attention_heads": 32,
+        "num_key_value_heads": 32,
+        "head_dim": 72,
+        "intermediate_size": 9216,
+        "num_experts": 256,
+        "num_experts_per_token": 8,
+        "vocab_size": 163840,
+        "chat_template_available": false,
+        "tool_calling_supported": false,
+        "reasoning_supported": false,
+        "metadata_confidence": "huggingface_api_high"
+      },
+      "artifacts": [
+        {
+          "format": "safetensors",
+          "quantization": "BF16",
+          "dtype": "bf16",
+          "size_gib": 91.50078903883696,
+          "bpw": 16.0,
+          "filename": "model.safetensors.index.json",
+          "source": "huggingface_api",
+          "official": true,
+          "download_url_internal": "/models/moonshotai/Kimi-Linear-48B-A3B-Instruct"
+        }
+      ]
+    },
+    {
+      "canonical_name": "Moonlight-16B-A3B-Instruct",
+      "vendor": "Moonshot AI",
+      "organization": "moonshotai",
+      "series": "Moonlight",
+      "parameter_count_total": 15960111936,
+      "parameter_count_active": null,
+      "is_moe": true,
+      "task_tags": [
+        "chat",
+        "coding",
+        "agent",
+        "long_context"
+      ],
+      "license": "mit",
+      "commercial_use": true,
+      "official": true,
+      "release": {
+        "canonical_repo_id": "moonshotai/Moonlight-16B-A3B-Instruct",
+        "display_name": "Moonlight-16B-A3B-Instruct",
+        "architecture": "DeepseekV3ForCausalLM",
+        "release_date": "2025-02-22",
+        "revision": "4e735b07a89f73647dfab71ab91b840f362ede5b",
+        "max_context_length": 8192,
+        "num_hidden_layers": 27,
+        "hidden_size": 2048,
+        "num_attention_heads": 16,
+        "num_key_value_heads": 16,
+        "head_dim": 128,
+        "intermediate_size": 11264,
+        "num_experts": 64,
+        "num_experts_per_token": 6,
+        "vocab_size": 163840,
+        "chat_template_available": true,
+        "tool_calling_supported": false,
+        "reasoning_supported": false,
+        "metadata_confidence": "huggingface_api_high"
+      },
+      "artifacts": [
+        {
+          "format": "safetensors",
+          "quantization": "BF16",
+          "dtype": "bf16",
+          "size_gib": 29.728635638952255,
+          "bpw": 16.0,
+          "filename": "model.safetensors.index.json",
+          "source": "huggingface_api",
+          "official": true,
+          "download_url_internal": "/models/moonshotai/Moonlight-16B-A3B-Instruct"
+        }
+      ]
+    },
+    {
+      "canonical_name": "MiniMax-M2",
+      "vendor": "MiniMax",
+      "organization": "MiniMaxAI",
+      "series": "MiniMax",
+      "parameter_count_total": 228689764864,
+      "parameter_count_active": null,
+      "is_moe": true,
+      "task_tags": [
+        "chat",
+        "reasoning",
+        "coding",
+        "agent",
+        "long_context"
+      ],
+      "license": "other",
+      "commercial_use": false,
+      "official": true,
+      "release": {
+        "canonical_repo_id": "MiniMaxAI/MiniMax-M2",
+        "display_name": "MiniMax-M2",
+        "architecture": "MiniMaxM2ForCausalLM",
+        "release_date": "2025-10-22",
+        "revision": "757303d492a50514c312788b5247a4f696a4c6a3",
+        "max_context_length": 196608,
+        "num_hidden_layers": 62,
+        "hidden_size": 3072,
+        "num_attention_heads": 48,
+        "num_key_value_heads": 8,
+        "head_dim": 128,
+        "intermediate_size": 1536,
+        "num_experts": 256,
+        "num_experts_per_token": 8,
+        "vocab_size": 200064,
+        "chat_template_available": false,
+        "tool_calling_supported": false,
+        "reasoning_supported": true,
+        "metadata_confidence": "huggingface_api_high"
+      },
+      "artifacts": [
+        {
+          "format": "safetensors",
+          "quantization": "FP8",
+          "dtype": "fp8",
+          "size_gib": 52.44468726962805,
+          "bpw": 8.0,
+          "filename": "model-00000-of-00130.safetensors",
+          "source": "huggingface_api",
+          "official": true,
+          "download_url_internal": "/models/MiniMaxAI/MiniMax-M2"
+        }
+      ]
+    },
+    {
+      "canonical_name": "MiniMax-M2.5",
+      "vendor": "MiniMax",
+      "organization": "MiniMaxAI",
+      "series": "MiniMax",
+      "parameter_count_total": 228703644928,
+      "parameter_count_active": null,
+      "is_moe": true,
+      "task_tags": [
+        "chat",
+        "reasoning",
+        "coding",
+        "agent",
+        "long_context"
+      ],
+      "license": "other",
+      "commercial_use": false,
+      "official": true,
+      "release": {
+        "canonical_repo_id": "MiniMaxAI/MiniMax-M2.5",
+        "display_name": "MiniMax-M2.5",
+        "architecture": "MiniMaxM2ForCausalLM",
+        "release_date": "2026-02-12",
+        "revision": "f710177d938eff80b684d42c5aa84b382612f21f",
+        "max_context_length": 196608,
+        "num_hidden_layers": 62,
+        "hidden_size": 3072,
+        "num_attention_heads": 48,
+        "num_key_value_heads": 8,
+        "head_dim": 128,
+        "intermediate_size": 1536,
+        "num_experts": 256,
+        "num_experts_per_token": 8,
+        "vocab_size": 200064,
+        "chat_template_available": false,
+        "tool_calling_supported": false,
+        "reasoning_supported": true,
+        "metadata_confidence": "huggingface_api_high"
+      },
+      "artifacts": [
+        {
+          "format": "safetensors",
+          "quantization": "FP8",
+          "dtype": "fp8",
+          "size_gib": 25.084731206297874,
+          "bpw": 8.0,
+          "filename": "model-00000-of-00126.safetensors",
+          "source": "huggingface_api",
+          "official": true,
+          "download_url_internal": "/models/MiniMaxAI/MiniMax-M2.5"
+        }
+      ]
+    },
+    {
+      "canonical_name": "MiniMax-M2.7",
+      "vendor": "MiniMax",
+      "organization": "MiniMaxAI",
+      "series": "MiniMax",
+      "parameter_count_total": 228703644928,
+      "parameter_count_active": null,
+      "is_moe": true,
+      "task_tags": [
+        "chat",
+        "reasoning",
+        "coding",
+        "agent",
+        "long_context"
+      ],
+      "license": "other",
+      "commercial_use": false,
+      "official": true,
+      "release": {
+        "canonical_repo_id": "MiniMaxAI/MiniMax-M2.7",
+        "display_name": "MiniMax-M2.7",
+        "architecture": "MiniMaxM2ForCausalLM",
+        "release_date": "2026-04-09",
+        "revision": "d494266a4affc0d2995ba1fa35c8481cbd84294b",
+        "max_context_length": 204800,
+        "num_hidden_layers": 62,
+        "hidden_size": 3072,
+        "num_attention_heads": 48,
+        "num_key_value_heads": 8,
+        "head_dim": 128,
+        "intermediate_size": 1536,
+        "num_experts": 256,
+        "num_experts_per_token": 8,
+        "vocab_size": 200064,
+        "chat_template_available": false,
+        "tool_calling_supported": false,
+        "reasoning_supported": true,
+        "metadata_confidence": "huggingface_api_high"
+      },
+      "artifacts": [
+        {
+          "format": "safetensors",
+          "quantization": "FP8",
+          "dtype": "fp8",
+          "size_gib": 47.8993541225791,
+          "bpw": 8.0,
+          "filename": "model-00000-of-00130.safetensors",
+          "source": "huggingface_api",
+          "official": true,
+          "download_url_internal": "/models/MiniMaxAI/MiniMax-M2.7"
+        }
+      ]
+    },
+    {
+      "canonical_name": "MiMo-7B-RL",
+      "vendor": "Xiaomi",
+      "organization": "XiaomiMiMo",
+      "series": "MiMo",
+      "parameter_count_total": 7833409536,
+      "parameter_count_active": null,
+      "is_moe": false,
+      "task_tags": [
+        "chat",
+        "coding",
+        "long_context"
+      ],
+      "license": "mit",
+      "commercial_use": true,
+      "official": true,
+      "release": {
+        "canonical_repo_id": "XiaomiMiMo/MiMo-7B-RL",
+        "display_name": "MiMo-7B-RL",
+        "architecture": "MiMoForCausalLM",
+        "release_date": "2025-04-29",
+        "revision": "6299b5a2c45daf0c429285c92b8e61a5bd011c0d",
+        "max_context_length": 32768,
+        "num_hidden_layers": 36,
+        "hidden_size": 4096,
+        "num_attention_heads": 32,
+        "num_key_value_heads": 8,
+        "head_dim": 128,
+        "intermediate_size": 11008,
+        "num_experts": null,
+        "num_experts_per_token": null,
+        "vocab_size": 151680,
+        "chat_template_available": true,
+        "tool_calling_supported": true,
+        "reasoning_supported": false,
+        "metadata_confidence": "huggingface_api_high"
+      },
+      "artifacts": [
+        {
+          "format": "safetensors",
+          "quantization": "BF16",
+          "dtype": "bf16",
+          "size_gib": 14.590910576283932,
+          "bpw": 16.0,
+          "filename": "model.safetensors.index.json",
+          "source": "huggingface_api",
+          "official": true,
+          "download_url_internal": "/models/XiaomiMiMo/MiMo-7B-RL"
+        }
+      ]
+    },
+    {
+      "canonical_name": "MiMo-V2-Flash",
+      "vendor": "Xiaomi",
+      "organization": "XiaomiMiMo",
+      "series": "MiMo",
+      "parameter_count_total": 309785318400,
+      "parameter_count_active": null,
+      "is_moe": true,
+      "task_tags": [
+        "chat",
+        "coding",
+        "long_context"
+      ],
+      "license": "mit",
+      "commercial_use": true,
+      "official": true,
+      "release": {
+        "canonical_repo_id": "XiaomiMiMo/MiMo-V2-Flash",
+        "display_name": "MiMo-V2-Flash",
+        "architecture": "MiMoV2FlashForCausalLM",
+        "release_date": "2025-12-16",
+        "revision": "1afd314a2406c282e0956375c34a676501c78649",
+        "max_context_length": 262144,
+        "num_hidden_layers": 48,
+        "hidden_size": 4096,
+        "num_attention_heads": 64,
+        "num_key_value_heads": 4,
+        "head_dim": 192,
+        "intermediate_size": 16384,
+        "num_experts": 256,
+        "num_experts_per_token": 8,
+        "vocab_size": 152576,
+        "chat_template_available": true,
+        "tool_calling_supported": true,
+        "reasoning_supported": false,
+        "metadata_confidence": "huggingface_api_high"
+      },
+      "artifacts": [
+        {
+          "format": "safetensors",
+          "quantization": "FP8",
+          "dtype": "fp8",
+          "size_gib": 84.16071068495512,
+          "bpw": 8.0,
+          "filename": "model.safetensors.index.json",
+          "source": "huggingface_api",
+          "official": true,
+          "download_url_internal": "/models/XiaomiMiMo/MiMo-V2-Flash"
+        }
+      ]
+    },
+    {
+      "canonical_name": "MiMo-V2.5",
+      "vendor": "Xiaomi",
+      "organization": "XiaomiMiMo",
+      "series": "MiMo",
+      "parameter_count_total": 310775040000,
+      "parameter_count_active": null,
+      "is_moe": true,
+      "task_tags": [
+        "chat",
+        "coding",
+        "long_context"
+      ],
+      "license": "mit",
+      "commercial_use": true,
+      "official": true,
+      "release": {
+        "canonical_repo_id": "XiaomiMiMo/MiMo-V2.5",
+        "display_name": "MiMo-V2.5",
+        "architecture": "MiMoV2ForCausalLM",
+        "release_date": "2026-04-27",
+        "revision": "63651580ca774f8504f676040460aed3e1244ac1",
+        "max_context_length": 1048576,
+        "num_hidden_layers": 48,
+        "hidden_size": 4096,
+        "num_attention_heads": 64,
+        "num_key_value_heads": 4,
+        "head_dim": 192,
+        "intermediate_size": 16384,
+        "num_experts": 256,
+        "num_experts_per_token": 8,
+        "vocab_size": 152576,
+        "chat_template_available": true,
+        "tool_calling_supported": true,
+        "reasoning_supported": false,
+        "metadata_confidence": "huggingface_api_high"
+      },
+      "artifacts": [
+        {
+          "format": "safetensors",
+          "quantization": "FP8",
+          "dtype": "fp8",
+          "size_gib": 294.01202173531055,
+          "bpw": 8.0,
+          "filename": "model.safetensors.index.json",
+          "source": "huggingface_api",
+          "official": true,
+          "download_url_internal": "/models/XiaomiMiMo/MiMo-V2.5"
+        }
       ]
     }
   ],
   "gpus": [
-    {"canonical_name": "NVIDIA GeForce RTX 4090", "architecture": "Ada", "compute_capability": 8.9, "vram_gib": 24, "memory_bandwidth_gbps": 1008, "bf16_supported": true, "fp8_supported": true, "tdp_watts": 450},
-    {"canonical_name": "NVIDIA RTX 6000 Ada", "architecture": "Ada", "compute_capability": 8.9, "vram_gib": 48, "memory_bandwidth_gbps": 960, "bf16_supported": true, "fp8_supported": true, "tdp_watts": 300},
-    {"canonical_name": "NVIDIA A100 80GB", "architecture": "Ampere", "compute_capability": 8.0, "vram_gib": 80, "memory_bandwidth_gbps": 2039, "bf16_supported": true, "fp8_supported": false, "tdp_watts": 400},
-    {"canonical_name": "NVIDIA H100 80GB", "architecture": "Hopper", "compute_capability": 9.0, "vram_gib": 80, "memory_bandwidth_gbps": 3350, "bf16_supported": true, "fp8_supported": true, "tdp_watts": 700}
+    {
+      "canonical_name": "NVIDIA GeForce RTX 4090",
+      "architecture": "Ada",
+      "compute_capability": 8.9,
+      "vram_gib": 24,
+      "memory_bandwidth_gbps": 1008,
+      "bf16_supported": true,
+      "fp8_supported": true,
+      "tdp_watts": 450
+    },
+    {
+      "canonical_name": "NVIDIA RTX 6000 Ada",
+      "architecture": "Ada",
+      "compute_capability": 8.9,
+      "vram_gib": 48,
+      "memory_bandwidth_gbps": 960,
+      "bf16_supported": true,
+      "fp8_supported": true,
+      "tdp_watts": 300
+    },
+    {
+      "canonical_name": "NVIDIA A100 80GB",
+      "architecture": "Ampere",
+      "compute_capability": 8.0,
+      "vram_gib": 80,
+      "memory_bandwidth_gbps": 2039,
+      "bf16_supported": true,
+      "fp8_supported": false,
+      "tdp_watts": 400
+    },
+    {
+      "canonical_name": "NVIDIA H100 80GB",
+      "architecture": "Hopper",
+      "compute_capability": 9.0,
+      "vram_gib": 80,
+      "memory_bandwidth_gbps": 3350,
+      "bf16_supported": true,
+      "fp8_supported": true,
+      "tdp_watts": 700
+    }
   ]
 }
-
