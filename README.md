@@ -4,7 +4,23 @@
 
 ModelFit 是 **GPU-only 推荐器**：用户只需填写 GPU 信息，推荐、过滤、排序仅依据 GPU 条件和模型部署元数据。RAM 与磁盘不再由用户填写，也绝不参与候选过滤或排序，仅作为每个推荐方案的部署需求估算展示。不支持 CPU-only 推荐和 CPU Offload。
 
-## 本地启动
+## Docker Compose 一键部署
+
+安装 Docker 后，在项目目录执行：
+
+```bash
+docker compose up -d --build
+```
+
+访问 `http://localhost:8080`。默认管理员令牌为 `change-me-local`；对外部署时请设置强令牌：
+
+```bash
+MODELFIT_ADMIN_TOKEN='替换为随机强令牌' docker compose up -d --build
+```
+
+可通过 `MODELFIT_PORT=9000` 修改访问端口。SQLite 数据保存在 Compose 的 `modelfit-data` 卷中，普通重启和重新构建不会丢失；停止并删除数据可执行 `docker compose down -v`。
+
+## 本地开发
 
 要求 Python 3.11+、Node.js 20+ 与 pnpm。
 
@@ -23,8 +39,6 @@ pnpm dev
 ```
 
 访问 `http://localhost:5173`；API 文档为 `http://localhost:8000/docs`。默认管理员令牌仅供本机演示：`change-me-local`，生产必须设置 `MODELFIT_ADMIN_TOKEN`。
-
-也可执行 `MODELFIT_ADMIN_TOKEN=... docker compose up --build`，访问 `http://localhost:8080`。部署命令只引用 `/models` 和 `registry.internal`。
 
 ## 验证
 
