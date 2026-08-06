@@ -1,0 +1,12 @@
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
+*.db
+*.egg-info/
+*.tsbuildinfo
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+frontend/src/*.js
+catalog-bundles/

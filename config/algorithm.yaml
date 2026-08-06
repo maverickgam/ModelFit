@@ -1,0 +1,38 @@
+algorithm_version: "gpu-only-2.5"
+
+# 固定估算基准（不再由用户输入上下文与并发）
+baseline_context_tokens: 8192
+baseline_concurrency: 1
+
+# 显存估算（复用原有常量）
+framework_reserve_gib: 1.0
+user_reserved_vram_gib: 0.5
+activation_ratio: 0.05
+workspace_ratio: 0.08
+replicated_weight_ratio: 0.02
+communication_ratio: 0.02
+safety_margin_ratio: 0.10
+
+# 性能估算（复用原有常量）
+performance_uncertainty: 0.35
+speed_ref_tokens: 12.0
+prefill_calibration:
+  default: 8.0
+  Qwen3ForCausalLM: 8.5
+  Qwen2ForCausalLM: 8.0
+  Glm4ForCausalLM: 7.5
+
+# RAM 与磁盘部署需求估算
+ram_loading_ratio: 1.15
+ram_reserve_gib: 4
+disk_overhead_ratio: 0.30
+
+# GPU-only 评分
+target_utilization: 0.85
+preferred_utilization_min: 0.40
+preferred_utilization_max: 0.95
+oversub_penalty: 40
+weights:
+  vram_fit: 0.70
+  speed: 0.15
+  parallel: 0.15

@@ -1,0 +1,16 @@
+services:
+  backend:
+    build: .
+    environment:
+      MODELFIT_ADMIN_TOKEN: ${MODELFIT_ADMIN_TOKEN:-change-me-local}
+    volumes:
+      - modelfit-data:/data
+      - /models:/models:ro
+  frontend:
+    build: frontend
+    ports:
+      - "8080:80"
+    depends_on: [backend]
+volumes:
+  modelfit-data:
+

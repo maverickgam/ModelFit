@@ -1,0 +1,23 @@
+[project]
+name = "modelfit"
+version = "0.1.0"
+description = "Offline domestic LLM server fit recommender"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.116,<1",
+  "uvicorn>=0.35,<1",
+  "sqlalchemy>=2.0,<3",
+  "pydantic>=2.11,<3",
+  "python-multipart>=0.0.20,<1",
+  "pyyaml>=6,<7",
+]
+
+[project.optional-dependencies]
+dev = ["httpx>=0.28,<1", "pytest>=8,<9"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["backend/tests", "sync/tests"]
+
+[tool.setuptools.packages.find]
+include = ["backend*", "sync*"]

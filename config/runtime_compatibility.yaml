@@ -1,0 +1,26 @@
+runtimes:
+  vllm:
+    formats: [safetensors]
+    quantizations: [BF16, FP16, FP8, AWQ, GPTQ]
+    min_compute_capability: 7.0
+    tensor_parallel: true
+    cpu_offload: true
+  sglang:
+    formats: [safetensors]
+    quantizations: [BF16, FP16, FP8, AWQ, GPTQ]
+    min_compute_capability: 7.0
+    tensor_parallel: true
+    cpu_offload: true
+  llama.cpp:
+    formats: [gguf]
+    quantizations: [Q4_K_M, Q5_K_M, Q6_K, Q8_0]
+    min_compute_capability: 0
+    tensor_parallel: false
+    cpu_offload: true
+  transformers:
+    formats: [safetensors]
+    quantizations: [BF16, FP16, FP8, AWQ, GPTQ]
+    min_compute_capability: 7.0
+    tensor_parallel: false
+    cpu_offload: true
+

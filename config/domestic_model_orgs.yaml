@@ -1,0 +1,23 @@
+allow:
+  - Qwen
+  - deepseek-ai
+  - ZhipuAI
+  - zai-org
+  - moonshotai
+  - MiniMaxAI
+  - baichuan-inc
+  - 01-ai
+  - InternLM
+  - Tencent-Hunyuan
+  - stepfun-ai
+  - XiaomiMiMo
+  - OpenBMB
+  - THUDM
+  - BAAI
+  - TeleAI
+  - FlagRelease
+aliases:
+  ZhipuAI: [zai-org, THUDM]
+  Qwen: [qwen]
+deny: [openai, meta-llama, google, mistralai, microsoft]
+
