@@ -5,7 +5,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
 from backend.app.catalog import import_catalog
-from backend.app.engine import ALGORITHM, _decode_parameter_count, _speed_score, _utilization_tier, kv_bytes, recommend, resource_estimate
+from backend.app.engine import ALGORITHM, _decode_parameter_count, _speed_score, _utilization_tier, compatibility, kv_bytes, recommend, resource_estimate
 from backend.app.models import Base, ModelRelease
 from backend.app.schemas import RecommendationRequest
 
@@ -162,3 +162,15 @@ def test_deterministic_order():
     second = recommend(session, req([RTX4090]))
     assert [r["artifact_id"] for r in first["recommendations"]] == [r["artifact_id"] for r in second["recommendations"]]
     assert [r["score"] for r in first["recommendations"]] == [r["score"] for r in second["recommendations"]]
+
+
+def test_quantization_requires_gpu_precision_support():
+    session = db_session()
+    release = session.query(ModelRelease).filter_by(canonical_repo_id="Qwen/Qwen3-8B").one()
+    artifact = release.artifacts[0]
+    artifact.quantization = "FP8"
+    gpu = {"model": "NVIDIA A100", "vram_gib": 80, "compute_capability": 8.0, "mig_profile": None,
+           "bf16_supported": True, "fp8_supported": False, "fp4_supported": False}
+    assert ("quant", "GPU 不支持 FP8 精度") in compatibility(release, artifact, "vllm", [gpu])
+    gpu["fp8_supported"] = True
+    assert not any(kind == "quant" for kind, _ in compatibility(release, artifact, "vllm", [gpu]))

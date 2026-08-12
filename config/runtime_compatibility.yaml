@@ -1,13 +1,13 @@
 runtimes:
   vllm:
     formats: [safetensors]
-    quantizations: [BF16, FP16, FP8, AWQ, GPTQ]
+    quantizations: [BF16, FP16, FP8, FP4, AWQ, GPTQ]
     min_compute_capability: 7.0
     tensor_parallel: true
     cpu_offload: true
   sglang:
     formats: [safetensors]
-    quantizations: [BF16, FP16, FP8, AWQ, GPTQ]
+    quantizations: [BF16, FP16, FP8, FP4, AWQ, GPTQ]
     min_compute_capability: 7.0
     tensor_parallel: true
     cpu_offload: true
@@ -23,4 +23,3 @@ runtimes:
     min_compute_capability: 7.0
     tensor_parallel: false
     cpu_offload: true
-

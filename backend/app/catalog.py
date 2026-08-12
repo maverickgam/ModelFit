@@ -72,7 +72,7 @@ def import_catalog(session: Session, payload: dict, manifest_sha256: str | None 
             for artifact in record.get("artifacts", []):
                 size = int(artifact["size_gib"] * GIB)
                 session.add(ModelArtifact(
-                    release=release, source=artifact.get("source", "manual"), source_repo_id=release.canonical_repo_id,
+                    release=release, source=artifact.get("source", "manual"), source_repo_id=artifact.get("source_repo_id", release.canonical_repo_id),
                     format=artifact["format"], quantization=artifact["quantization"], dtype=artifact["dtype"],
                     filename=artifact.get("filename", release.display_name), file_size_bytes=size, total_download_size_bytes=size,
                     average_bits_per_weight=artifact["bpw"], download_url_internal=artifact.get("download_url_internal", f"/models/{release.canonical_repo_id}"),
@@ -161,13 +161,17 @@ def create_active_model(session: Session, data: dict, source: str = "manual") ->
     if not active:
         raise ValueError("no active local catalog")
     duplicate = session.scalar(
-        select(ModelRelease.id).join(ModelFamily).where(
+        select(ModelRelease).join(ModelFamily).where(
             ModelFamily.catalog_version_id == active.id,
             ModelRelease.canonical_repo_id == data["repo_id"],
-        )
+        ).options(selectinload(ModelRelease.artifacts), selectinload(ModelRelease.family))
     )
     if duplicate:
-        raise ValueError("model already exists in active catalog")
+        if source != "modelscope":
+            raise ValueError("model already exists in active catalog")
+        _add_artifacts(duplicate, data, source)
+        session.commit()
+        return duplicate.family
     # ponytail: active-catalog edits are in place; clone versions if per-edit rollback becomes required.
     family = ModelFamily(
         catalog_version_id=active.id, canonical_name=data["name"], vendor=data["vendor"],
@@ -186,18 +190,31 @@ def create_active_model(session: Session, data: dict, source: str = "manual") ->
         chat_template_available=data.get("chat_template_available", True),
         metadata_confidence="modelscope_api_high" if source == "modelscope" else "manual",
     )
-    size = int(data["artifact_size_gib"] * GIB)
-    bpw = {"BF16": 16, "FP16": 16, "FP8": 8, "AWQ": 4.5, "GPTQ": 4.5,
-           "Q4_K_M": 4.5, "Q5_K_M": 5.5, "Q6_K": 6.5, "Q8_0": 8.5}[data["quantization"]]
-    ModelArtifact(
-        release=release, source=source, source_repo_id=data["repo_id"], format=data["artifact_format"],
-        quantization=data["quantization"], dtype=data["quantization"].lower(), filename=data["artifact_filename"],
-        file_size_bytes=size, total_download_size_bytes=size, average_bits_per_weight=bpw,
-        download_url_internal=f"/models/{data['repo_id']}", official=source != "manual",
-    )
+    _add_artifacts(release, data, source)
     session.add(family)
     session.commit()
     return family
+
+
+def _add_artifacts(release: ModelRelease, data: dict, source: str) -> None:
+    records = data.get("artifacts") or [{"repo_id": data["repo_id"], "artifact_format": data["artifact_format"],
+                                          "quantization": data["quantization"], "artifact_size_gib": data["artifact_size_gib"],
+                                          "artifact_filename": data["artifact_filename"]}]
+    existing = {(item.source_repo_id, item.quantization, item.filename) for item in release.artifacts}
+    bpw = {"BF16": 16, "FP16": 16, "FP8": 8, "FP4": 4, "AWQ": 4.5, "GPTQ": 4.5,
+           "Q4_K_M": 4.5, "Q5_K_M": 5.5, "Q6_K": 6.5, "Q8_0": 8.5}
+    for item in records:
+        key = (item["repo_id"], item["quantization"], item["artifact_filename"])
+        if key in existing:
+            continue
+        size = int(item["artifact_size_gib"] * GIB)
+        release.artifacts.append(ModelArtifact(
+            source=source, source_repo_id=item["repo_id"], format=item["artifact_format"],
+            quantization=item["quantization"], dtype=item["quantization"].lower(), filename=item["artifact_filename"],
+            file_size_bytes=size, total_download_size_bytes=size, average_bits_per_weight=bpw[item["quantization"]],
+            download_url_internal=f"/models/{item['repo_id']}", official=source != "manual",
+        ))
+        existing.add(key)
 
 
 def update_active_model(session: Session, family_id: int, data: dict) -> ModelFamily:
@@ -233,7 +250,7 @@ def update_active_model(session: Session, family_id: int, data: dict) -> ModelFa
     artifact.dtype = data["quantization"].lower()
     artifact.filename = data["artifact_filename"]
     artifact.file_size_bytes = artifact.total_download_size_bytes = size
-    artifact.average_bits_per_weight = {"BF16": 16, "FP16": 16, "FP8": 8, "AWQ": 4.5, "GPTQ": 4.5,
+    artifact.average_bits_per_weight = {"BF16": 16, "FP16": 16, "FP8": 8, "FP4": 4, "AWQ": 4.5, "GPTQ": 4.5,
                                         "Q4_K_M": 4.5, "Q5_K_M": 5.5, "Q6_K": 6.5, "Q8_0": 8.5}[data["quantization"]]
     artifact.download_url_internal = f"/models/{data['repo_id']}"
     session.commit()

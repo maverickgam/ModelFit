@@ -8,7 +8,7 @@ from sqlalchemy.orm import sessionmaker
 
 from backend.app.catalog import (activate_catalog, create_active_model, delete_active_model, import_catalog, rollback_catalog,
                                  update_active_model, verify_checksums)
-from backend.app.models import Base, CatalogVersion, ModelFamily
+from backend.app.models import Base, CatalogVersion, ModelFamily, ModelRelease
 from backend.app import modelscope
 from backend.app.modelscope import normalize_repo_id
 
@@ -62,6 +62,30 @@ def test_active_catalog_model_crud():
     assert session.get(ModelFamily, family.id) is None
 
 
+def test_modelscope_import_merges_quantized_artifacts():
+    session = db_session()
+    import_catalog(session, payload("v1", "2026-01-01T00:00:00Z"), activate=True)
+    model = {
+        "name": "Test-1B", "repo_id": "Test/Test-1B", "organization": "Test", "vendor": "Test",
+        "parameter_count_total": 1_000_000_000, "license": "apache-2.0", "commercial_use": True,
+        "task_tags": ["chat"], "architecture": "TestForCausalLM", "max_context_length": 8192,
+        "num_hidden_layers": 12, "hidden_size": 1024, "num_attention_heads": 8, "num_key_value_heads": 2,
+        "head_dim": 128, "intermediate_size": 4096, "num_experts": None, "num_experts_per_token": None,
+        "chat_template_available": True, "artifact_format": "safetensors", "quantization": "BF16",
+        "artifact_size_gib": 2, "artifact_filename": "model.safetensors",
+        "artifacts": [
+            {"repo_id": "Test/Test-1B", "artifact_format": "safetensors", "quantization": "BF16", "artifact_size_gib": 2, "artifact_filename": "model.safetensors"},
+            {"repo_id": "Test/Test-1B-AWQ", "artifact_format": "safetensors", "quantization": "AWQ", "artifact_size_gib": .6, "artifact_filename": "model.safetensors"},
+        ],
+    }
+    first = create_active_model(session, model, source="modelscope")
+    second = create_active_model(session, model, source="modelscope")
+    assert first.id == second.id
+    release = session.query(ModelRelease).filter_by(canonical_repo_id="Test/Test-1B").one()
+    assert {item.quantization for item in release.artifacts} == {"BF16", "AWQ"}
+    assert len(release.artifacts) == 2
+
+
 def test_modelscope_repo_id_accepts_only_modelscope_urls():
     assert normalize_repo_id("https://modelscope.cn/models/Qwen/Qwen3-8B") == "Qwen/Qwen3-8B"
     assert normalize_repo_id("Qwen/Qwen3-8B") == "Qwen/Qwen3-8B"
@@ -90,3 +114,11 @@ def test_modelscope_extracts_active_parameter_count_from_model_card():
     ) == 104_000_000_000
     assert modelscope._active_parameter_count("总参数 2.8T，激活参数量 104B") == 104_000_000_000
     assert modelscope._active_parameter_count("Total Parameters: 8B") is None
+
+
+def test_modelscope_groups_official_quantized_repositories(monkeypatch):
+    monkeypatch.setattr(modelscope, "_get_json", lambda url, optional=False: {"data": {"models": [
+        {"id": "Qwen/Qwen3-8B"}, {"id": "Qwen/Qwen3-8B-AWQ"}, {"id": "Qwen/Qwen3-8B-FP8"},
+        {"id": "someone/Qwen3-8B-GPTQ"}, {"id": "Qwen/Qwen3-VL-8B"},
+    ]}})
+    assert modelscope._variant_repos("Qwen", "Qwen3-8B") == ["Qwen/Qwen3-8B", "Qwen/Qwen3-8B-AWQ", "Qwen/Qwen3-8B-FP8"]

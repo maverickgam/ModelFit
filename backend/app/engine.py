@@ -20,13 +20,17 @@ def complete_gpus(session: Session, inputs: list[GPUInput]) -> list[dict]:
     result = []
     for item in inputs:
         spec = specs.get(item.model.lower())
+        compute_capability = item.compute_capability if item.compute_capability is not None else (spec.compute_capability if spec else 0)
         for _ in range(item.count):
             result.append({
                 "model": item.model,
                 "vram_gib": item.vram_gib,
                 "free_vram_gib": item.free_vram_gib or item.vram_gib,
-                "compute_capability": item.compute_capability if item.compute_capability is not None else (spec.compute_capability if spec else 0),
+                "compute_capability": compute_capability,
                 "memory_bandwidth_gbps": item.memory_bandwidth_gbps or (spec.memory_bandwidth_gbps if spec else 500),
+                "bf16_supported": spec.bf16_supported if spec else compute_capability >= 8.0,
+                "fp8_supported": spec.fp8_supported if spec else compute_capability >= 8.9,
+                "fp4_supported": spec.fp4_supported if spec else compute_capability >= 10.0,
                 "mig_profile": item.mig_profile,
                 "spec_confidence": "catalog_high" if spec else "user_or_default_low",
             })
@@ -114,6 +118,11 @@ def compatibility(release: ModelRelease, artifact: ModelArtifact, framework: str
     if artifact.quantization not in rule["quantizations"]:
         errors.append(("quant", f"{framework} 未配置 {artifact.quantization} 量化支持"))
     min_cc = min(g["compute_capability"] for g in gpus)
+    capability = {"BF16": "bf16_supported", "FP8": "fp8_supported", "FP4": "fp4_supported"}.get(artifact.quantization)
+    if capability and not all(g[capability] for g in gpus):
+        errors.append(("quant", f"GPU 不支持 {artifact.quantization} 精度"))
+    if artifact.quantization == "AWQ" and min_cc < 7.5:
+        errors.append(("quant", "AWQ 需要 Turing（Compute Capability 7.5）或更新 GPU"))
     if min_cc < rule["min_compute_capability"]:
         errors.append(("compute", f"GPU Compute Capability {min_cc} 低于 {framework} 要求 {rule['min_compute_capability']}"))
     if len(gpus) > 1 and framework in {"vllm", "sglang"}:

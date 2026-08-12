@@ -9,6 +9,12 @@ const selected = ref<number[]>([])
 const status = ref<{version?: string; generated_at?: string; age_days?: number; stale?: boolean}>({})
 const adminToken = ref(localStorage.getItem('modelfit-admin-token') || '')
 const showCatalog = ref(false)
+const showRankings = ref(false)
+type RankingPeriod = 'day' | 'week' | 'month' | 'trending'
+type RankingRow = { variant_permaslug: string; total_prompt_tokens: number; total_completion_tokens: number; count: number; change: number | null }
+const rankingPeriod = ref<RankingPeriod>('week')
+const rankingRows = ref<RankingRow[]>([])
+const rankingLoading = ref(false)
 type CatalogModel = { id: number; name: string; organization: string; vendor: string; parameters: number; is_moe: boolean; tasks: string[]; license: string; commercial_use: boolean; releases: {id: number; name: string; max_context_length: number; artifact_count: number}[] }
 type ModelDetail = CatalogModel & { active_parameters?: number; releases: {id: number; name: string; repo_id: string; architecture: string; max_context_length: number; num_hidden_layers: number; hidden_size: number; num_attention_heads: number; num_key_value_heads: number; head_dim: number; intermediate_size?: number; num_experts?: number; num_experts_per_token?: number; metadata_confidence: string; tool_calling: boolean; reasoning: boolean; chat_template: boolean; files: {path: string; size_bytes: number; sha: string; source_url: string}[]; artifacts: {id: number; format: string; quantization: string; dtype: string; source: string; official: boolean; size_gib: number; filename: string; internal_path: string}[]}[] }
 type ModelScopeModel = { id: string; display_name: string; downloads: number; likes: number; license: string; tasks: string[]; last_modified: string }
@@ -48,6 +54,9 @@ const filteredModels = computed(() => catalogModels.value.filter(model =>
   (!catalogTask.value || model.tasks.includes(catalogTask.value)) &&
   (!catalogQuery.value || `${model.name} ${model.organization} ${model.vendor}`.toLowerCase().includes(catalogQuery.value.toLowerCase()))
 ))
+const topRankingRows = computed(() => rankingRows.value.slice().sort((a, b) => rankingTokens(b) - rankingTokens(a)).slice(0, 50))
+const rankingMax = computed(() => topRankingRows.value[0] ? rankingTokens(topRankingRows.value[0]) : 1)
+const compactNumber = new Intl.NumberFormat('zh-CN', { notation: 'compact', maximumFractionDigits: 1 })
 
 function addGpu() { form.gpus.push({ model: '', count: 1, vram_gib: 1, free_vram_gib: 1, compute_capability: 0, memory_bandwidth_gbps: 1, mig_profile: null }) }
 
@@ -133,10 +142,26 @@ function scoreFormula(item: Recommendation): string {
 function adminHeaders() { return { 'X-Admin-Token': adminToken.value } }
 function saveAdminToken() { localStorage.setItem('modelfit-admin-token', adminToken.value) }
 async function loadCatalog() { catalogModels.value = await api<CatalogModel[]>('/models') }
-function goHome() { showCatalog.value = false }
+function rankingTokens(row: RankingRow) { return row.total_prompt_tokens + row.total_completion_tokens }
+async function loadRankings() {
+  rankingLoading.value = true; error.value = ''
+  try {
+    const response = await fetch(`https://openrouter.ai/api/frontend/v1/rankings/models?view=${rankingPeriod.value}`)
+    if (!response.ok) throw new Error(`HTTP ${response.status}`)
+    const payload = await response.json()
+    if (!Array.isArray(payload.data)) throw new Error('数据格式错误')
+    rankingRows.value = payload.data
+  } catch (e) { error.value = `OpenRouter 排行榜加载失败：${e instanceof Error ? e.message : '未知错误'}` }
+  finally { rankingLoading.value = false }
+}
+function goHome() { showCatalog.value = false; showRankings.value = false }
 async function toggleCatalog() {
   const next = !showCatalog.value; goHome(); showCatalog.value = next
   if (next) await loadCatalog()
+}
+async function toggleRankings() {
+  const next = !showRankings.value; goHome(); showRankings.value = next
+  if (next && !rankingRows.value.length) await loadRankings()
 }
 async function openModel(id: number) { modelDetail.value = await api<ModelDetail>(`/models/${id}`) }
 function startCreate() {
@@ -223,9 +248,31 @@ onMounted(async () => {
   <header>
     <a class="brand" href="#" @click="goHome">ModelFit</a>
     <div class="freshness" :class="{ stale: status.stale }">● {{ ageText }}</div>
+    <button class="link" @click="toggleRankings">{{ showRankings ? '返回推荐' : '模型热度榜' }}</button>
     <button class="link" @click="toggleCatalog">{{ showCatalog ? '返回推荐' : '模型目录' }}</button>
   </header>
-  <main v-if="showCatalog" class="model-catalog">
+  <main v-if="showRankings" class="rankings-page">
+    <section class="ranking-head">
+      <div><div class="eyebrow">OPENROUTER USAGE RANKINGS</div><h1>模型热度榜</h1><p class="lede">基于 OpenRouter 的真实 Token 使用量，数据由 OpenRouter 提供并约每 5 分钟更新。</p></div>
+      <label>统计周期<select v-model="rankingPeriod" :disabled="rankingLoading" @change="loadRankings"><option value="day">今日</option><option value="week">本周</option><option value="month">本月</option><option value="trending">趋势</option></select></label>
+    </section>
+    <section v-if="rankingLoading" class="panel ranking-empty">排行榜加载中…</section>
+    <template v-else-if="topRankingRows.length">
+      <section class="panel ranking-chart">
+        <h2>Top 10 模型</h2>
+        <div v-for="(row, index) in topRankingRows.slice(0, 10)" :key="row.variant_permaslug" class="ranking-bar-row">
+          <span>{{ index + 1 }}</span><strong>{{ row.variant_permaslug }}</strong><div><i :style="{ width: `${rankingTokens(row) / rankingMax * 100}%` }"></i></div><b>{{ compactNumber.format(rankingTokens(row)) }}</b>
+        </div>
+      </section>
+      <section class="panel ranking-table">
+        <div class="ranking-table-head"><div><h2>Top 50</h2><p>按输入与输出 Token 总量排序</p></div><a href="https://openrouter.ai/rankings#top-models" target="_blank" rel="noreferrer">查看数据来源 ↗</a></div>
+        <div class="table-scroll"><table><thead><tr><th>排名</th><th>模型</th><th>总 Token</th><th>输入 Token</th><th>输出 Token</th><th>请求数</th><th>变化</th></tr></thead><tbody><tr v-for="(row, index) in topRankingRows" :key="row.variant_permaslug"><td>{{ index + 1 }}</td><td><a :href="`https://openrouter.ai/${row.variant_permaslug}`" target="_blank" rel="noreferrer">{{ row.variant_permaslug }}</a></td><td>{{ compactNumber.format(rankingTokens(row)) }}</td><td>{{ compactNumber.format(row.total_prompt_tokens) }}</td><td>{{ compactNumber.format(row.total_completion_tokens) }}</td><td>{{ compactNumber.format(row.count) }}</td><td :class="{ positive: Number(row.change) > 0, negative: Number(row.change) < 0 }">{{ row.change == null ? '新上榜' : `${row.change > 0 ? '+' : ''}${(row.change * 100).toFixed(1)}%` }}</td></tr></tbody></table></div>
+      </section>
+    </template>
+    <section v-else class="panel ranking-empty">暂无排行数据</section>
+    <p v-if="error" class="error">{{ error }}</p>
+  </main>
+  <main v-else-if="showCatalog" class="model-catalog">
     <div class="catalog-head"><div><div class="eyebrow">OFFLINE MODEL CATALOG</div><h1>离线模型目录</h1><p class="lede">当前活动目录的全部模型、版本和可部署 Artifact，共 {{ catalogModels.length }} 个模型家族。</p></div><div class="catalog-filters"><label>搜索<input v-model="catalogQuery" placeholder="模型、组织或厂商"></label><label>任务<select v-model="catalogTask"><option value="">全部任务</option><option value="chat">聊天</option><option value="reasoning">推理</option><option value="coding">编程</option><option value="agent">Agent</option><option value="long_context">长上下文</option></select></label></div></div>
     <section class="catalog-tools panel">
       <label>管理员令牌<input v-model="adminToken" type="password" placeholder="X-Admin-Token" @change="saveAdminToken"></label>
@@ -234,7 +281,7 @@ onMounted(async () => {
       <div class="modelscope-search"><label>从 ModelScope 按名称获取<input v-model="modelScopeQuery" placeholder="例如 Qwen3-8B 或 owner/model" @keyup.enter="searchModelScope"></label><button class="secondary" :disabled="catalogBusy" @click="searchModelScope">搜索魔搭</button></div>
     </section>
     <p v-if="catalogNotice" class="catalog-notice">{{ catalogNotice }}</p>
-    <section v-if="modelScopeResults.length" class="modelscope-results panel"><h3>ModelScope 搜索结果</h3><div><article v-for="remote in modelScopeResults" :key="remote.id"><span><strong>{{ remote.id }}</strong><small>{{ remote.license || 'unknown' }} · 下载 {{ remote.downloads.toLocaleString() }}</small></span><button class="secondary" :disabled="catalogBusy || catalogModels.some(model => model.releases.some(release => release.name === remote.id.split('/')[1]))" @click="importModelScope(remote.id)">{{ catalogModels.some(model => model.releases.some(release => release.name === remote.id.split('/')[1])) ? '已存在' : '添加' }}</button></article></div></section>
+    <section v-if="modelScopeResults.length" class="modelscope-results panel"><h3>ModelScope 搜索结果</h3><div><article v-for="remote in modelScopeResults" :key="remote.id"><span><strong>{{ remote.id }}</strong><small>{{ remote.license || 'unknown' }} · 下载 {{ remote.downloads.toLocaleString() }}</small></span><button class="secondary" :disabled="catalogBusy" @click="importModelScope(remote.id)">{{ catalogModels.some(model => model.releases.some(release => release.name === remote.id.split('/')[1])) ? '补充量化版本' : '添加' }}</button></article></div></section>
     <section v-if="showModelForm" class="model-editor panel"><div class="section-title"><div><span>MODEL EDITOR</span><h2>{{ editingModelId ? '编辑模型' : '新增本地模型' }}</h2></div><button class="link" @click="showModelForm = false">关闭</button></div><div class="model-form-grid">
       <label>模型名称<input v-model="modelForm.name"></label><label>仓库 ID<input v-model="modelForm.repo_id" placeholder="owner/model"></label><label>组织<input v-model="modelForm.organization"></label><label>厂商<input v-model="modelForm.vendor"></label>
       <label>参数量（B）<input v-model.number="modelForm.parameter_count_b" type="number" step="0.1"></label><label>许可证<input v-model="modelForm.license"></label><label>任务标签（逗号分隔）<input v-model="modelForm.task_tags"></label><label class="inline-check"><input v-model="modelForm.commercial_use" type="checkbox">允许商业使用</label>

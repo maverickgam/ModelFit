@@ -30,6 +30,14 @@ class RecommendationRequest(BaseModel):
     top_n: int = Field(5, ge=1, le=20)
 
 
+class CatalogArtifactInput(BaseModel):
+    repo_id: str = Field(pattern=r"^[^/\s]+/[^/\s]+$")
+    artifact_format: Literal["safetensors", "gguf"] = "safetensors"
+    quantization: Literal["BF16", "FP16", "FP8", "FP4", "AWQ", "GPTQ", "Q4_K_M", "Q5_K_M", "Q6_K", "Q8_0"]
+    artifact_size_gib: float = Field(gt=0)
+    artifact_filename: str = Field(min_length=1, max_length=240)
+
+
 class CatalogModelInput(BaseModel):
     name: str = Field(min_length=1, max_length=200)
     repo_id: str = Field(pattern=r"^[^/\s]+/[^/\s]+$")
@@ -52,18 +60,21 @@ class CatalogModelInput(BaseModel):
     num_experts_per_token: int | None = Field(None, gt=0)
     chat_template_available: bool = True
     artifact_format: Literal["safetensors", "gguf"] = "safetensors"
-    quantization: Literal["BF16", "FP16", "FP8", "AWQ", "GPTQ", "Q4_K_M", "Q5_K_M", "Q6_K", "Q8_0"] = "BF16"
+    quantization: Literal["BF16", "FP16", "FP8", "FP4", "AWQ", "GPTQ", "Q4_K_M", "Q5_K_M", "Q6_K", "Q8_0"] = "BF16"
     artifact_size_gib: float = Field(gt=0)
     artifact_filename: str = Field("model.safetensors", min_length=1, max_length=240)
+    artifacts: list[CatalogArtifactInput] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def artifact_pair_supported(self):
         if self.parameter_count_active and self.parameter_count_active > self.parameter_count_total:
             raise ValueError("parameter_count_active cannot exceed parameter_count_total")
-        safetensors = {"BF16", "FP16", "FP8", "AWQ", "GPTQ"}
+        safetensors = {"BF16", "FP16", "FP8", "FP4", "AWQ", "GPTQ"}
         gguf = {"Q4_K_M", "Q5_K_M", "Q6_K", "Q8_0"}
         if self.quantization not in (safetensors if self.artifact_format == "safetensors" else gguf):
             raise ValueError("quantization is incompatible with artifact_format")
+        if any(item.quantization not in (safetensors if item.artifact_format == "safetensors" else gguf) for item in self.artifacts):
+            raise ValueError("artifact quantization is incompatible with artifact_format")
         return self
 
 
